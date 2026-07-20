@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#eae5d9;
+    --card:#fbf9f4;
+    --ink:#1f2a24;
+    --ink-soft:#4b564c;
+    --muted:#8c8577;
+    --brick:#b23a2e;
+    --brick-dark:#8f2d23;
+    --forest:#4a6741;
+    --forest-dark:#374d33;
+    --line:#d8d1c0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:radial-gradient(circle at 1px 1px, rgba(31,42,36,0.05) 1px, transparent 0);
+    background-size:18px 18px;
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    min-height:100vh;
+    padding:28px 16px 80px;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+
+  header{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;margin-bottom:22px;
+    border-bottom:3px solid var(--ink);padding-bottom:14px;
+  }
+  .title-block h1{
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:2.1rem;
+    letter-spacing:0.02em;margin:0;text-transform:uppercase;
+  }
+  .title-block .sub{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--ink-soft);letter-spacing:0.04em;}
+  #syncStatus{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;}
+  .stat-tag{
+    background:var(--ink);color:var(--card);font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;padding:6px 10px;border-radius:2px;line-height:1.3;text-align:center;min-width:64px;
+  }
+  .stat-tag b{display:block;font-size:1.05rem;font-family:'Oswald',sans-serif;}
+  .stat-tag.spend{background:var(--brick);}
+  .stat-tag.done{background:var(--forest);}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center;}
+  input, select, textarea{
+    font-family:'Inter',sans-serif;font-size:0.88rem;border:1.5px solid var(--ink);
+    background:var(--card);color:var(--ink);border-radius:2px;padding:8px 10px;
+  }
+  input:focus, select:focus, textarea:focus{outline:2px solid var(--brick);outline-offset:1px;}
+  #search{flex:1;min-width:180px;}
+  .chip-row{display:flex;gap:6px;flex-wrap:wrap;}
+  .chip{
+    font-family:'IBM Plex Mono',monospace;font-size:0.72rem;padding:6px 11px;
+    border:1.5px solid var(--ink);border-radius:20px;background:transparent;color:var(--ink);cursor:pointer;user-select:none;
+  }
+  .chip.active{background:var(--ink);color:var(--card);}
+  .btn{
+    font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;
+    font-size:0.78rem;border:none;border-radius:2px;padding:9px 16px;cursor:pointer;color:#fff;background:var(--forest);
+  }
+  .btn:hover{background:var(--forest-dark);}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+  .btn.ghost:hover{background:var(--ink);color:var(--card);}
+  .btn.small{padding:5px 10px;font-size:0.68rem;}
+
+  .category{margin-bottom:26px;}
+  .cat-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .cat-tab{
+    font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;
+    background:var(--ink);color:var(--card);padding:6px 14px 6px 10px;font-size:0.95rem;
+    clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+  }
+  .cat-count{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--muted);}
+  .cat-head .btn{margin-left:auto;}
+
+  .ticket{
+    display:grid;grid-template-columns: 26px 1.6fr 1fr 1.4fr 90px auto auto;
+    gap:10px;align-items:center;background:var(--card);border:1.5px dashed var(--ink);
+    border-left:5px solid var(--forest);border-radius:2px;padding:10px 12px;margin-bottom:8px;position:relative;
+  }
+  .ticket::before, .ticket::after{
+    content:"";position:absolute;left:-8px;width:14px;height:14px;border-radius:50%;
+    background:var(--paper);border:1.5px dashed var(--ink);
+  }
+  .ticket::before{top:-8px;}
+  .ticket::after{bottom:-8px;}
+  .ticket.purchased{border-left-color:var(--muted);opacity:0.6;}
+  .ticket.purchased .field-item input{text-decoration:line-through;color:var(--muted);}
+  .ticket.priority-high{border-left-color:var(--brick);}
+
+  @media (max-width:760px){
+    .ticket{grid-template-columns: 22px 1fr;}
+  }
+
+  .field-item input{font-weight:600;}
+  .field-store a{color:var(--forest-dark);font-size:0.8rem;word-break:break-all;}
+  .field-store input{font-size:0.82rem;}
+  .field-notes input{font-size:0.82rem;color:var(--ink-soft);}
+  .price-input{font-family:'IBM Plex Mono',monospace;width:80px;}
+  .priority-select{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;padding:6px 4px;}
+  .row-actions{display:flex;gap:6px;}
+  .icon-btn{background:none;border:none;cursor:pointer;font-size:1rem;color:var(--muted);padding:2px 4px;}
+  .icon-btn:hover{color:var(--brick);}
+
+  .add-row{display:grid;grid-template-columns: 1.6fr 1fr 1.4fr 90px 110px auto;gap:8px;margin-top:6px;}
+  .add-row input{width:100%;}
+  @media (max-width:760px){ .add-row{grid-template-columns:1fr 1fr;} }
+
+  .add-category-row{display:flex;gap:8px;margin:24px 0;border-top:3px dashed var(--line);padding-top:20px;}
+  .add-category-row input{flex:1;}
+
+  .empty-msg{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:0.8rem;padding:10px 2px;}
+  footer{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);margin-top:30px;}
+
+  #authBox{
+    position:fixed;inset:0;background:var(--paper);display:flex;align-items:center;justify-content:center;z-index:50;
+  }
+  #authBox .box{
+    background:var(--card);border:2px solid var(--ink);padding:28px;max-width:380px;width:90%;
+    text-align:center;border-radius:2px;
+  }
+  #authBox h2{font-family:'Oswald',sans-serif;text-transform:uppercase;margin-top:0;}
+  #authBox input{width:100%;margin:14px 0;text-align:left;}
+  #authBox .err{color:var(--brick);font-size:0.8rem;font-family:'IBM Plex Mono',monospace;min-height:1.2em;margin-top:8px;}
+  .auth-toggle{font-size:0.8rem;color:var(--ink-soft);margin-top:12px;cursor:pointer;}
+  .auth-toggle a{color:var(--forest);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div id="authBox">
+  <div class="box">
+    <h2>Shopping Tracker</h2>
+    <p style="font-size:0.85rem;color:var(--ink-soft)">Multi-device synced shopping list.</p>
+    <div id="authForm">
+      <input id="authEmail" type="email" placeholder="Email address" autocomplete="email">
+      <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
+      <div class="err" id="authErr"></div>
+      <button class="btn" id="authBtn">Sign In</button>
+      <div class="auth-toggle">New here? <a href="#" id="toggleSignup">Create account</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="app" style="display:none;">
+  <header>
+    <div class="title-block">
+      <h1>Shopping Tracker</h1>
+      <div class="sub">// pending purchases, sorted by category</div>
+      <div id="syncStatus"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="toolbar">
+    <input id="search" type="text" placeholder="Search items, stores, notes...">
+    <div class="chip-row" id="statusChips">
+      <button class="chip active" data-status="all">All</button>
+      <button class="chip" data-status="open">To Buy</button>
+      <button class="chip" data-status="purchased">Purchased</button>
+    </div>
+    <button class="btn ghost small" id="clearPurchased">Clear purchased</button>
+    <button class="btn ghost small" id="signOutBtn">Sign Out</button>
+  </div>
+
+  <div id="categories"></div>
+
+  <div class="add-category-row">
+    <input id="newCatName" type="text" placeholder="New category name (e.g. Kitchen, Travel)">
+    <button class="btn ghost" id="addCatBtn">+ Add Category</button>
+  </div>
+
+  <footer>Real-time sync across all your devices via Firebase.</footer>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getFirestore, collection, onSnapshot, setDoc, doc, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBB_f3T6VVBx7jBROieNkdFgrhqFH3yd40",
+    authDomain: "shopping-tracker-d1a0a.firebaseapp.com",
+    databaseURL: "https://shopping-tracker-d1a0a-default-rtdb.firebaseio.com",
+    projectId: "shopping-tracker-d1a0a",
+    storageBucket: "shopping-tracker-d1a0a.firebasestorage.app",
+    messagingSenderId: "857711768144",
+    appId: "1:857711768144:web:55e0d850541a24584d1755"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const DEFAULT_CATEGORIES = ["Pharmacy","Sports / Fitness / Self-Care","Homeware","Clothes","Technology","Presents / Gifts"];
+  const SEED_ITEMS = [
+    {category:"Pharmacy", item:"Epsom salts", store:"", link:"", notes:"", price:"", priority:"medium"},
+    {category:"Sports / Fitness / Self-Care", item:"Tennis shoes", store:"K-Swiss", link:"https://kswiss.com/products/96614-102-m", notes:"", price:"", priority:"medium"},
+    {category:"Sports / Fitness / Self-Care", item:"Running shoes", store:"", link:"", notes:"", price:"", priority:"medium"},
+    {category:"Sports / Fitness / Self-Care", item:"New rollerblades OR new bearings (Redbones)", store:"Shop-Task", link:"https://shop-task.com/collections/parts", notes:"Redbone bearings if not full new blades", price:"", priority:"low"},
+    {category:"Sports / Fitness / Self-Care", item:"X Ultra 4 Mid GORE-TEX Hiking Boots", store:"", link:"", notes:"Women's, size 7", price:"", priority:"medium"},
+    {category:"Sports / Fitness / Self-Care", item:"Golf travel bag / 60° wedge", store:"", link:"", notes:"", price:"", priority:"low"},
+    {category:"Sports / Fitness / Self-Care", item:"Normatec Elite Hips (leg/hip recovery)", store:"Hyperice", link:"https://hyperice.com/en-CA/products/normatec-elite-hips/", notes:"", price:"", priority:"high"},
+    {category:"Homeware", item:"Comphy sheet set / bedding", store:"Coop Sleep Goods", link:"https://coopsleepgoods.com/products/comphy-sheet-set?variant=8187854782500", notes:"", price:"", priority:"medium"},
+    {category:"Homeware", item:"Clock that can withstand heat", store:"", link:"", notes:"", price:"", priority:"low"},
+    {category:"Homeware", item:"Décor / plants", store:"", link:"", notes:"", price:"", priority:"low"},
+    {category:"Clothes", item:"Bra", store:"", link:"", notes:"Sizes: 34AA, 34A", price:"", priority:"medium"},
+    {category:"Clothes", item:"Tank tops", store:"", link:"", notes:"", price:"", priority:"low"},
+    {category:"Technology", item:"Anti-glare / sun screen protector", store:"", link:"", notes:"For MacBook Air", price:"", priority:"medium"},
+    {category:"Presents / Gifts", item:"Gift idea reference", store:"Minor History", link:"https://www.minorhistory.com/", notes:"", price:"", priority:"low"},
+    {category:"Presents / Gifts", item:"Birthday gift for [Rob]", store:"", link:"", notes:"Coffee lesson or bourbon-related gift", price:"", priority:"medium"},
+    {category:"Presents / Gifts", item:"Holiday gifts", store:"", link:"", notes:"General placeholder - add recipients as needed", price:"", priority:"low"},
+    {category:"Presents / Gifts", item:"Special occasion gifts", store:"", link:"", notes:"General placeholder", price:"", priority:"low"}
+  ];
+
+  let state = { items: [], categories: [...DEFAULT_CATEGORIES] };
+  let statusFilter = "all";
+  let searchTerm = "";
+  let currentUser = null;
+  let unsubscribeSnapshot = null;
+
+  function uid(){ return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+  function setSyncStatus(msg){
+    const el = document.getElementById('syncStatus');
+    if(el) el.textContent = msg;
+  }
+
+  function money(v){
+    const n = parseFloat(v);
+    if(isNaN(n)) return "";
+    return n.toLocaleString('en-US', {style:'currency', currency:'USD'});
+  }
+
+  function computeStats(){
+    const total = state.items.length;
+    const purchased = state.items.filter(i=>i.purchased).length;
+    const open = total - purchased;
+    const spend = state.items.filter(i=>!i.purchased).reduce((s,i)=> s + (parseFloat(i.price)||0), 0);
+    return {total, purchased, open, spend};
+  }
+
+  function renderStats(){
+    const s = computeStats();
+    document.getElementById('stats').innerHTML = `
+      <div class="stat-tag"><b>${s.open}</b>to buy</div>
+      <div class="stat-tag done"><b>${s.purchased}</b>done</div>
+      <div class="stat-tag spend"><b>${s.spend ? money(s.spend) : '$0'}</b>est. left</div>
+    `;
+  }
+
+  function itemMatchesFilters(it){
+    if(statusFilter === 'open' && it.purchased) return false;
+    if(statusFilter === 'purchased' && !it.purchased) return false;
+    if(searchTerm){
+      const hay = [it.item, it.store, it.notes, it.category].join(' ').toLowerCase();
+      if(!hay.includes(searchTerm.toLowerCase())) return false;
+    }
+    return true;
+  }
+
+  function shortLink(url){
+    try{
+      const u = new URL(url);
+      return u.hostname.replace('www.','') + (u.pathname.length>1 ? u.pathname.slice(0,24)+'…' : '');
+    }catch(e){ return url; }
+  }
+
+  function escapeAttr(s){
+    return (s===undefined||s===null?'':String(s)).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  }
+
+  function render(){
+    renderStats();
+    const container = document.getElementById('categories');
+    container.innerHTML = '';
+
+    state.categories.forEach(cat => {
+      const items = state.items.filter(i => i.category === cat).filter(itemMatchesFilters);
+      const allInCat = state.items.filter(i => i.category === cat);
+
+      const catDiv = document.createElement('div');
+      catDiv.className = 'category';
+
+      const head = document.createElement('div');
+      head.className = 'cat-head';
+      head.innerHTML = `
+        <div class="cat-tab">${cat}</div>
+        <div class="cat-count">${allInCat.filter(i=>!i.purchased).length} open / ${allInCat.length} total</div>
+        <button class="btn ghost small" data-action="delete-cat" data-cat="${cat}">Remove category</button>
+      `;
+      catDiv.appendChild(head);
+
+      if(items.length === 0){
+        const empty = document.createElement('div');
+        empty.className = 'empty-msg';
+        empty.textContent = searchTerm || statusFilter !== 'all' ? '— no matching items —' : 'Nothing here yet.';
+        catDiv.appendChild(empty);
+      }
+
+      items.forEach(it => {
+        const t = document.createElement('div');
+        t.className = 'ticket' + (it.purchased ? ' purchased' : '') + (it.priority === 'high' ? ' priority-high' : '');
+        t.dataset.id = it.id;
+
+        const storeContent = it.link
+          ? `<input class="store-name" type="text" value="${escapeAttr(it.store)}" placeholder="Store name" data-field="store">
+             <div><a href="${escapeAttr(it.link)}" target="_blank" rel="noopener">${escapeAttr(shortLink(it.link))}</a></div>`
+          : `<input class="store-name" type="text" value="${escapeAttr(it.store)}" placeholder="Store name" data-field="store">`;
+
+        t.innerHTML = `
+          <input type="checkbox" ${it.purchased ? 'checked' : ''} data-field="purchased" title="Mark purchased">
+          <div class="field-item"><input type="text" value="${escapeAttr(it.item)}" data-field="item" placeholder="Item"></div>
+          <div class="field-store">${storeContent}</div>
+          <div class="field-notes"><input type="text" value="${escapeAttr(it.notes)}" data-field="notes" placeholder="Size / color / qty / notes"></div>
+          <input class="price-input" type="text" value="${escapeAttr(it.price)}" data-field="price" placeholder="Price">
+          <select class="priority-select" data-field="priority">
+            <option value="low" ${it.priority==='low'?'selected':''}>Low</option>
+            <option value="medium" ${it.priority==='medium'?'selected':''}>Med</option>
+            <option value="high" ${it.priority==='high'?'selected':''}>High</option>
+          </select>
+          <div class="row-actions">
+            <button class="icon-btn" data-action="edit-link" title="Edit link">🔗</button>
+            <button class="icon-btn" data-action="delete-item" title="Delete item">✕</button>
+          </div>
+        `;
+        catDiv.appendChild(t);
+      });
+
+      const addRow = document.createElement('div');
+      addRow.className = 'add-row';
+      addRow.innerHTML = `
+        <input type="text" placeholder="New item name" data-newfield="item">
+        <input type="text" placeholder="Store" data-newfield="store">
+        <input type="text" placeholder="Size / color / qty / notes" data-newfield="notes">
+        <input type="text" placeholder="Price" data-newfield="price">
+        <input type="text" placeholder="Link (optional)" data-newfield="link">
+        <button class="btn small" data-action="add-item" data-cat="${cat}">+ Add</button>
+      `;
+      catDiv.appendChild(addRow);
+
+      container.appendChild(catDiv);
+    });
+  }
+
+  async function saveToFirebase(){
+    if(!currentUser) return;
+    setSyncStatus('saving...');
+    try {
+      await setDoc(doc(db, 'users', currentUser.uid, 'lists', 'main'), state);
+      setSyncStatus('saved ' + new Date().toLocaleTimeString());
+    } catch(e) {
+      setSyncStatus('save failed');
+      console.error(e);
+    }
+  }
+
+  function setupRealtimeListener(){
+    if(unsubscribeSnapshot) unsubscribeSnapshot();
+    if(!currentUser) return;
+
+    setSyncStatus('syncing...');
+    unsubscribeSnapshot = onSnapshot(doc(db, 'users', currentUser.uid, 'lists', 'main'), (docSnap) => {
+      if(docSnap.exists()){
+        state = docSnap.data();
+      } else {
+        state.items = SEED_ITEMS.map(it => ({ id: uid(), purchased:false, dateAdded: new Date().toISOString().slice(0,10), ...it }));
+        state.categories = [...DEFAULT_CATEGORIES];
+        saveToFirebase();
+      }
+      render();
+      setSyncStatus('synced');
+    }, (err) => {
+      setSyncStatus('connection error');
+      console.error(err);
+    });
+  }
+
+  document.getElementById('toggleSignup').addEventListener('click', (e)=>{
+    e.preventDefault();
+    const form = document.getElementById('authForm');
+    const btn = document.getElementById('authBtn');
+    const isSignIn = btn.textContent === 'Sign In';
+    if(isSignIn){
+      btn.textContent = 'Create Account';
+      document.getElementById('toggleSignup').textContent = 'Already have an account? Sign In';
+    } else {
+      btn.textContent = 'Sign In';
+      document.getElementById('toggleSignup').textContent = 'New here? Create account';
+    }
+  });
+
+  document.getElementById('authBtn').addEventListener('click', async ()=>{
+    const email = document.getElementById('authEmail').value.trim();
+    const password = document.getElementById('authPassword').value.trim();
+    const isSignIn = document.getElementById('authBtn').textContent === 'Sign In';
+
+    if(!email || !password) {
+      document.getElementById('authErr').textContent = 'Email and password required.';
+      return;
+    }
+
+    try {
+      if(isSignIn){
+        await signInWithEmailAndPassword(auth, email, password);
+      } else {
+        await createUserWithEmailAndPassword(auth, email, password);
+      }
+    } catch(e) {
+      document.getElementById('authErr').textContent = e.message.split(' (')[0];
+    }
+  });
+
+  document.getElementById('signOutBtn').addEventListener('click', async ()=>{
+    await signOut(auth);
+  });
+
+  document.addEventListener('input', (e)=>{
+    const field = e.target.dataset.field;
+    if(!field) return;
+    const ticket = e.target.closest('.ticket');
+    if(!ticket) return;
+    const id = ticket.dataset.id;
+    const item = state.items.find(i=>i.id===id);
+    if(!item) return;
+    if(field === 'purchased'){
+      item.purchased = e.target.checked;
+    } else {
+      item[field] = e.target.value;
+    }
+    render();
+    saveToFirebase();
+  });
+
+  document.addEventListener('click', (e)=>{
+    const action = e.target.dataset.action;
+    if(!action) return;
+
+    if(action === 'add-item'){
+      const cat = e.target.dataset.cat;
+      const row = e.target.closest('.add-row');
+      const get = (f)=> row.querySelector(`[data-newfield="${f}"]`).value.trim();
+      const name = get('item');
+      if(!name) return;
+      state.items.push({
+        id: uid(), category: cat, item: name, store: get('store'),
+        notes: get('notes'), price: get('price'), link: get('link'),
+        priority: 'medium', purchased: false, dateAdded: new Date().toISOString().slice(0,10)
+      });
+      row.querySelector('[data-newfield="item"]').value = '';
+      row.querySelector('[data-newfield="store"]').value = '';
+      row.querySelector('[data-newfield="notes"]').value = '';
+      row.querySelector('[data-newfield="price"]').value = '';
+      row.querySelector('[data-newfield="link"]').value = '';
+      saveToFirebase();
+      render();
+    }
+
+    if(action === 'delete-item'){
+      const ticket = e.target.closest('.ticket');
+      const id = ticket.dataset.id;
+      state.items = state.items.filter(i=>i.id!==id);
+      saveToFirebase();
+      render();
+    }
+
+    if(action === 'edit-link'){
+      const ticket = e.target.closest('.ticket');
+      const id = ticket.dataset.id;
+      const item = state.items.find(i=>i.id===id);
+      const url = prompt('Product / store link:', item.link || '');
+      if(url !== null){
+        item.link = url.trim();
+        saveToFirebase();
+        render();
+      }
+    }
+
+    if(action === 'delete-cat'){
+      const cat = e.target.dataset.cat;
+      const count = state.items.filter(i=>i.category===cat).length;
+      const msg = count > 0
+        ? `Remove "${cat}"? This will also delete ${count} item(s) in it.`
+        : `Remove "${cat}"?`;
+      if(confirm(msg)){
+        state.categories = state.categories.filter(c=>c!==cat);
+        state.items = state.items.filter(i=>i.category!==cat);
+        saveToFirebase();
+        render();
+      }
+    }
+  });
+
+  document.getElementById('addCatBtn').addEventListener('click', ()=>{
+    const input = document.getElementById('newCatName');
+    const name = input.value.trim();
+    if(!name) return;
+    if(state.categories.includes(name)){ input.value=''; return; }
+    state.categories.push(name);
+    input.value = '';
+    saveToFirebase();
+    render();
+  });
+
+  document.getElementById('search').addEventListener('input', (e)=>{
+    searchTerm = e.target.value;
+    render();
+  });
+
+  document.getElementById('statusChips').addEventListener('click', (e)=>{
+    if(!e.target.dataset.status) return;
+    statusFilter = e.target.dataset.status;
+    document.querySelectorAll('#statusChips .chip').forEach(c=>c.classList.remove('active'));
+    e.target.classList.add('active');
+    render();
+  });
+
+  document.getElementById('clearPurchased').addEventListener('click', ()=>{
+    const n = state.items.filter(i=>i.purchased).length;
+    if(n===0) return;
+    if(confirm(`Delete ${n} purchased item(s)?`)){
+      state.items = state.items.filter(i=>!i.purchased);
+      saveToFirebase();
+      render();
+    }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if(user){
+      currentUser = user;
+      document.getElementById('authBox').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      setupRealtimeListener();
+    } else {
+      currentUser = null;
+      document.getElementById('authBox').style.display = 'flex';
+      document.getElementById('app').style.display = 'none';
+      if(unsubscribeSnapshot) unsubscribeSnapshot();
+    }
+  });
+</script>
+</body>
+</html>
