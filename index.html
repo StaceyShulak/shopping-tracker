@@ -196,7 +196,7 @@
     projectId: "shopping-tracker-d1a0a",
     storageBucket: "shopping-tracker-d1a0a.firebasestorage.app",
     messagingSenderId: "857711768144",
-    appId: "1:857711768144:web:da35c461172e6a1d4d1755"
+    appId: "1:857711768144:web:55e0d850541a24584d1755"
   };
 
   const app = initializeApp(firebaseConfig);
@@ -372,6 +372,13 @@
 
     setSyncStatus('syncing...');
     unsubscribeSnapshot = onSnapshot(doc(db, 'users', currentUser.uid, 'lists', 'main'), (docSnap) => {
+      // Firestore fires this listener immediately from local cache for our own
+      // writes (before the server has even confirmed them), then again once
+      // confirmed. Re-rendering on that local echo is what was causing every
+      // keystroke to wipe and rebuild the whole list, killing focus. Skip it —
+      // we already have the latest state locally when we wrote it ourselves.
+      if(docSnap.metadata.hasPendingWrites) return;
+
       if(docSnap.exists()){
         state = docSnap.data();
       } else {
@@ -426,6 +433,12 @@
     await signOut(auth);
   });
 
+  let saveTimer = null;
+  function queueSave(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveToFirebase, 400);
+  }
+
   document.addEventListener('input', (e)=>{
     const field = e.target.dataset.field;
     if(!field) return;
@@ -436,11 +449,12 @@
     if(!item) return;
     if(field === 'purchased'){
       item.purchased = e.target.checked;
+      render();
     } else {
       item[field] = e.target.value;
+      // no render() here — rebuilding the DOM on every keystroke is what was causing the focus jump
     }
-    render();
-    saveToFirebase();
+    queueSave();
   });
 
   document.addEventListener('click', (e)=>{
@@ -549,6 +563,6 @@
       if(unsubscribeSnapshot) unsubscribeSnapshot();
     }
   });
-</script> 
+</script>
 </body>
 </html>
