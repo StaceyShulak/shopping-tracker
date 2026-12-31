@@ -112,12 +112,12 @@
     gap:10px;align-items:center;background:var(--card);border:1.5px dashed var(--ink);
     border-left:5px solid var(--forest);border-radius:2px;padding:10px 12px;margin-bottom:8px;position:relative;
   }
-  .ticket::before, .ticket::after{
+  .ticket::before, .ticket::after, .reg-row::before, .reg-row::after{
     content:"";position:absolute;left:-8px;width:14px;height:14px;border-radius:50%;
     background:var(--paper);border:1.5px dashed var(--ink);
   }
-  .ticket::before{top:-8px;}
-  .ticket::after{bottom:-8px;}
+  .ticket::before, .reg-row::before{top:-8px;}
+  .ticket::after, .reg-row::after{bottom:-8px;}
   .ticket.st-idea{border-left-color:var(--muted);}
   .ticket.st-want{border-left-color:var(--forest);}
   .ticket.st-ordered{border-left-color:var(--teal);}
@@ -174,6 +174,79 @@
   .auth-toggle{font-size:0.8rem;color:var(--ink-soft);margin-top:12px;cursor:pointer;}
   .auth-toggle a{color:var(--forest);text-decoration:none;}
 
+  /* Tabs */
+  .tabs{display:flex;align-items:center;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+  .tabs .spacer{flex:1;}
+  .tab{
+    font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;font-size:0.9rem;
+    padding:8px 18px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:2px;cursor:pointer;white-space:nowrap;
+  }
+  .tab.active{background:var(--ink);color:var(--card);}
+  .tab-badge{
+    display:inline-block;margin-left:8px;min-width:20px;padding:1px 6px;border-radius:10px;
+    background:var(--brick);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;text-align:center;
+  }
+  .tab-badge:empty{display:none;}
+
+  /* Regulars */
+  .reg-intro{font-size:0.88rem;color:var(--ink-soft);margin:0 0 14px;max-width:72ch;}
+  .reg-add{background:var(--card);border:1.5px dashed var(--ink);padding:12px;margin-bottom:18px;border-radius:2px;}
+  .reg-add-title{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:0.03em;margin-bottom:8px;}
+  .reg-add-row{display:grid;gap:8px;margin-bottom:8px;}
+  .reg-add-row.r1{grid-template-columns:2fr 1.2fr 110px 70px;}
+  .reg-add-row.r2{grid-template-columns:160px 160px 1fr 1fr auto;margin-bottom:0;align-items:end;}
+  .reg-add input, .reg-add select{width:100%;}
+  .lbl{display:flex;flex-direction:column;gap:3px;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--ink-soft);}
+  .btn.sale{background:var(--brick);}
+  .btn.sale:hover{background:var(--brick-dark);}
+  .btn.sale.ghost{background:transparent;color:var(--ink);}
+  .btn.sale.ghost:hover{background:var(--ink);color:var(--card);}
+
+  .reg-row{
+    display:grid;grid-template-columns:1.5fr 1fr 78px 52px 118px 138px 150px;
+    gap:10px;align-items:center;background:var(--card);border:1.5px dashed var(--ink);
+    border-left:5px solid var(--forest);border-radius:2px;padding:10px 12px;margin-bottom:8px;position:relative;
+  }
+  .reg-row.r-now{border-left-color:var(--brick);}
+  .reg-row.r-soon{border-left-color:var(--teal);}
+  .reg-row.r-ok{border-left-color:var(--forest);}
+  .reg-row.r-none{border-left-color:var(--muted);}
+  .reg-row .field-item input, .reg-row .field-store input{width:100%;}
+  .reg-row input[type="date"]{width:100%;font-size:0.82rem;padding:7px 6px;}
+  .reg-row .every-select{width:100%;font-size:0.78rem;padding:8px 4px;}
+  .qty-input{width:100%;font-family:'IBM Plex Mono',monospace;}
+  .fld{display:block;margin:0;}
+  .fld input, .fld select{width:100%;}
+  .cap{display:none;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--ink-soft);margin-bottom:3px;}
+  .reg-head{
+    display:grid;grid-template-columns:1.5fr 1fr 78px 52px 118px 138px 150px;gap:10px;
+    padding:0 12px 4px 17px;font-family:'IBM Plex Mono',monospace;font-size:0.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;
+  }
+  .due{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;margin-top:4px;font-weight:600;min-height:1em;}
+  .due.now{color:var(--brick);}
+  .due.soon{color:var(--teal);}
+  .due.ok{color:var(--muted);}
+  .due.none{color:var(--muted);font-weight:400;}
+
+  .sale-panel{border:2px solid var(--brick);background:var(--card);padding:14px;margin-bottom:16px;border-radius:2px;}
+  .sale-head{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:700;letter-spacing:0.03em;color:var(--brick);font-size:1.05rem;}
+  .sale-help{font-size:0.82rem;color:var(--ink-soft);margin-top:2px;}
+  .sale-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:0.85rem;}
+  .sale-summary{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;margin:8px 0 10px;}
+  .sale-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .sale-line{
+    grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding-top:8px;
+    border-top:1.5px dashed var(--line);font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--ink-soft);
+  }
+  .sale-line label{display:flex;align-items:center;gap:6px;}
+  .sale-line .pick{font-weight:600;color:var(--ink);}
+  .sale-line input[type="checkbox"]{width:18px;height:18px;padding:0;}
+  .sale-line .price-input{width:96px;}
+  .sale-line .qty-input{width:64px;}
+  .deal{font-weight:600;}
+  .deal.good{color:var(--forest-dark);}
+  .deal.bad{color:var(--brick);}
+
   /* Phone layout: each row becomes a card */
   @media (max-width:760px){
     body{padding:18px 12px 80px;}
@@ -213,6 +286,28 @@
     .add-row [data-newfield="link"]{order:5;grid-column:1 / -1;}
     .add-row [data-newfield="cool"]{order:6;grid-column:1 / -1;}
     .add-row .btn{order:7;grid-column:1 / -1;padding:12px 16px;}
+
+    .tab{flex:1;text-align:center;padding:8px 10px;}
+    .tabs .spacer{display:none;}
+    .cap{display:block;}
+    .reg-head{display:none;}
+    .reg-add-row.r1, .reg-add-row.r2{grid-template-columns:1fr 1fr;}
+    .reg-add-row.r1 > :nth-child(1), .reg-add-row.r1 > :nth-child(2){grid-column:1 / -1;}
+    .reg-add-row.r2 > :nth-child(3), .reg-add-row.r2 > :nth-child(4), .reg-add-row.r2 > :nth-child(5){grid-column:1 / -1;}
+    .reg-row{
+      grid-template-columns:1fr 1fr;
+      grid-template-areas:"name name" "store store" "price qty" "every date" "actions actions";
+      gap:8px;padding:12px;
+    }
+    .reg-row > .field-item{grid-area:name;}
+    .reg-row > .field-store{grid-area:store;}
+    .reg-row > .fld-price{grid-area:price;}
+    .reg-row > .fld-qty{grid-area:qty;}
+    .reg-row > .fld-every{grid-area:every;}
+    .reg-row .every-select{font-size:0.8rem;}
+    .reg-row > .field-date{grid-area:date;}
+    .reg-row > .row-actions{grid-area:actions;justify-content:flex-end;}
+    .sale-line{gap:10px;}
   }
 </style>
 </head>
@@ -236,12 +331,20 @@
   <header>
     <div class="title-block">
       <h1>Shopping Tracker</h1>
-      <div class="sub">// idea → want → ordered → have</div>
+      <div class="sub" id="subline">// idea → want → ordered → have</div>
       <div id="syncStatus"></div>
     </div>
     <div class="stats" id="stats"></div>
   </header>
 
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="wishlist">Wishlist</button>
+    <button class="tab" data-tab="regulars">Regulars<span class="tab-badge" id="dueBadge"></span></button>
+    <span class="spacer"></span>
+    <button class="btn ghost small" id="signOutBtn">Sign Out</button>
+  </nav>
+
+  <div id="wishlistView">
   <div class="toolbar">
     <input id="search" type="search" placeholder="Search everything...">
     <div class="chip-row" id="viewChips">
@@ -256,7 +359,6 @@
       <button class="chip" data-status="have">Have</button>
     </div>
     <button class="btn ghost small" id="clearPurchased">Clear owned</button>
-    <button class="btn ghost small" id="signOutBtn">Sign Out</button>
   </div>
 
   <div class="chip-row cat-filter" id="catChips"></div>
@@ -268,6 +370,59 @@
     <input id="newCatName" type="text" placeholder="New category name (e.g. Kitchen, Travel)">
     <button class="btn ghost" id="addCatBtn">+ Add Category</button>
   </div>
+  </div>
+
+  <section id="regularsView" style="display:none;">
+    <p class="reg-intro">Things you buy on repeat, like sunscreen or bike cleaner. Set how often you reorder, and when a sale comes up (Boxing Day, Black Friday) switch on Sale mode to see exactly what to stock up on and whether the price is actually good.</p>
+
+    <div class="reg-add">
+      <div class="reg-add-title">Add a regular</div>
+      <div class="reg-add-row r1">
+        <input id="raName" type="text" placeholder="What is it? (e.g. Sunscreen SPF 50)">
+        <input id="raStore" type="text" placeholder="Usual store">
+        <input id="raPrice" type="text" inputmode="decimal" placeholder="Usual price">
+        <input id="raQty" type="number" min="1" value="1" title="Units you usually buy at a time">
+      </div>
+      <div class="reg-add-row r2">
+        <label class="lbl">Reorder every<select id="raEvery"></select></label>
+        <label class="lbl">Last bought<input id="raLast" type="date"></label>
+        <input id="raGroup" type="text" list="regGroupList" placeholder="Group (e.g. Bike, Skin)">
+        <input id="raLink" type="text" placeholder="Link (optional)">
+        <button class="btn small" id="raAdd">+ Add</button>
+      </div>
+      <datalist id="regGroupList"></datalist>
+    </div>
+
+    <div class="toolbar">
+      <input id="regSearch" type="search" placeholder="Search regulars...">
+      <div class="chip-row" id="regGroupChips"></div>
+      <button class="btn sale" id="saleToggle">🏷 Sale mode</button>
+    </div>
+
+    <div class="sale-panel" id="salePanel" style="display:none;">
+      <div class="sale-head">Sale mode is on</div>
+      <div class="sale-help">Type the sale price on each item and tick what you're stocking up on. Buying extra pushes that item's next due date out.</div>
+      <div class="sale-tools">
+        <span>Pick everything due within</span>
+        <select id="saleWindow">
+          <option value="30">30 days</option>
+          <option value="60">60 days</option>
+          <option value="90" selected>90 days</option>
+          <option value="180">6 months</option>
+          <option value="365">a year</option>
+        </select>
+        <button class="btn small ghost" id="salePick">Pick</button>
+        <button class="btn small ghost" id="saleClear">Clear picks</button>
+      </div>
+      <div class="sale-summary" id="saleSummary"></div>
+      <div class="sale-actions">
+        <button class="btn small" id="saleCopy">Copy shopping list</button>
+        <button class="btn small ghost" id="saleBought">Mark picked as bought</button>
+      </div>
+    </div>
+
+    <div id="regList"></div>
+  </section>
 
   <footer>Real-time sync across all your devices via Firebase.</footer>
 </div>
@@ -321,10 +476,15 @@
   const STATUS_KEYS = STATUSES.map(s => s.key);
   const HOUR = 36e5, DAY = 864e5;
 
-  let state = { items: [], categories: [...DEFAULT_CATEGORIES], budgets: [], saved: 0, letGoCount: 0 };
+  let state = { items: [], categories: [...DEFAULT_CATEGORIES], budgets: [], saved: 0, letGoCount: 0, regulars: [] };
   let statusFilter = "all";
   let viewMode = "category";
   let categoryFilter = "";   // "" = all categories
+  let activeTab = "wishlist";
+  let regSearchTerm = "";
+  let regGroupFilter = "";
+  let saleMode = false;
+  const saleDraft = {};      // per-regular sale inputs while Sale mode is on: {pick, price, qty}
   let searchTerm = "";
   let currentUser = null;
   let unsubscribeSnapshot = null;
@@ -392,6 +552,17 @@
       if(typeof it.waitUntil !== 'string') it.waitUntil = '';
       it.decided = !!it.decided;
     });
+    s.regulars = Array.isArray(s.regulars) ? s.regulars : [];
+    s.regulars.forEach(r => {
+      if(!r.id) r.id = uid();
+      ['group','name','store','link','price','lastBought'].forEach(k => { if(typeof r[k] !== 'string') r[k] = ''; });
+      if(!r.group) r.group = 'General';
+      r.qty = Math.max(1, Number(r.qty) || 1);
+      r.everyDays = Math.max(0, Math.round(Number(r.everyDays) || 0));
+      r.lastQty = Math.max(0, Number(r.lastQty) || 0);
+      r.lastPaid = Math.max(0, Number(r.lastPaid) || 0);
+      r.bestPrice = Math.max(0, Number(r.bestPrice) || 0);
+    });
     return s;
   }
 
@@ -447,6 +618,7 @@
   }
 
   function renderStats(){
+    if(activeTab === 'regulars'){ renderRegStats(); return; }
     const s = computeStats();
     document.getElementById('stats').innerHTML = `
       <div class="stat-tag"><b>${s.toBuy}</b>to buy</div>
@@ -486,6 +658,245 @@
   // Refresh the bars without rebuilding the page, so typing a price never disturbs focus.
   function updateBudgetsInPlace(){
     document.querySelectorAll('[data-budget-cat]').forEach(el => { el.innerHTML = budgetInner(el.dataset.budgetCat); });
+  }
+
+  /* ---------- regulars: dates and due-ness ---------- */
+  const EVERY_CHOICES = [[0,'No schedule'],[14,'Every 2 weeks'],[30,'Monthly'],[60,'Every 2 months'],[90,'Every 3 months'],[180,'Every 6 months'],[365,'Yearly']];
+
+  function everyOptions(sel){
+    const list = EVERY_CHOICES.slice();
+    if(!list.some(c => c[0] === sel)) list.push([sel, `Every ${sel} days`]);
+    list.sort((a, b) => a[0] - b[0]);
+    return list.map(c => `<option value="${c[0]}" ${c[0] === sel ? 'selected' : ''}>${c[1]}</option>`).join('');
+  }
+
+  function todayStr(){
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function parseDay(s){
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+
+  // Days until the next purchase is due (negative = overdue). Buying more than the usual
+  // quantity last time stretches the interval by the same factor.
+  function daysUntilDue(r){
+    if(!r.everyDays || !r.lastBought) return null;
+    const lb = parseDay(r.lastBought);
+    if(!lb) return null;
+    const mult = r.lastQty > 0 ? Math.max(1, r.lastQty / r.qty) : 1;
+    const due = new Date(lb.getFullYear(), lb.getMonth(), lb.getDate() + Math.round(r.everyDays * mult));
+    return Math.round((due - parseDay(todayStr())) / DAY);
+  }
+
+  function dueInfo(r){
+    if(!r.everyDays) return {text:'', cls:'none', days:null};
+    const d = daysUntilDue(r);
+    if(d === null) return {text:'Set last bought', cls:'none', days:null};
+    if(d < 0) return {text:`Overdue ${-d}d`, cls:'now', days:d};
+    if(d === 0) return {text:'Due today', cls:'now', days:d};
+    const span = d > 60 ? `~${Math.round(d / 30)} mo` : `${d}d`;
+    return {text:`Due in ${span}`, cls: d <= 30 ? 'now' : d <= 90 ? 'soon' : 'ok', days:d};
+  }
+
+  function dealInfo(r, salePrice){
+    const sale = parsePrice(salePrice), usual = parsePrice(r.price);
+    if(!(sale > 0)) return {text:'', cls:''};
+    const bits = [];
+    let good = true;
+    if(usual > 0){
+      const pct = Math.round((usual - sale) / usual * 100);
+      if(pct > 0) bits.push(pct + '% off');
+      else if(pct < 0){ bits.push(Math.abs(pct) + '% above usual'); good = false; }
+      else { bits.push('same as usual'); good = false; }
+    }
+    if(r.bestPrice > 0 && sale <= r.bestPrice) bits.push("★ lowest you've paid");
+    return {text: bits.join(' · '), cls: good ? 'good' : 'bad'};
+  }
+
+  function markBought(r, paidPerUnit, units){
+    r.lastBought = todayStr();
+    r.lastQty = units;
+    if(paidPerUnit > 0){
+      r.lastPaid = paidPerUnit;
+      if(!r.bestPrice || paidPerUnit < r.bestPrice) r.bestPrice = paidPerUnit;
+    }
+  }
+
+  /* ---------- regulars: sale mode ---------- */
+  function pickedRegs(){ return state.regulars.filter(r => saleDraft[r.id] && saleDraft[r.id].pick); }
+  function saleQty(r){ const q = parseInt((saleDraft[r.id] || {}).qty, 10); return q > 0 ? q : r.qty; }
+  function saleUnit(r){ const p = parsePrice((saleDraft[r.id] || {}).price); return p > 0 ? p : parsePrice(r.price); }
+
+  function updateSaleSummary(){
+    const el = document.getElementById('saleSummary');
+    if(!el) return;
+    if(!saleMode){ el.textContent = ''; return; }
+    const picked = pickedRegs();
+    if(!picked.length){ el.textContent = 'Nothing picked yet.'; return; }
+    let sale = 0, normal = 0, units = 0;
+    picked.forEach(r => { const q = saleQty(r); units += q; sale += saleUnit(r) * q; normal += parsePrice(r.price) * q; });
+    const saved = normal - sale;
+    el.textContent = `${picked.length} item${picked.length === 1 ? '' : 's'} (${units} unit${units === 1 ? '' : 's'}) · Sale total ${money(sale)}`
+      + (normal > 0 ? ` · Normally ${money(normal)}` : '')
+      + (saved > 0.005 && normal > 0 ? ` · You save ${money(saved)} (${Math.round(saved / normal * 100)}%)` : '');
+  }
+
+  function saleListText(){
+    const byStore = new Map();
+    pickedRegs().forEach(r => {
+      const k = (r.store || '').trim() || 'Any store';
+      if(!byStore.has(k)) byStore.set(k, []);
+      byStore.get(k).push(r);
+    });
+    const lines = ['Sale shopping list'];
+    [...byStore.keys()].sort().forEach(store => {
+      lines.push('', store);
+      byStore.get(store).forEach(r => {
+        const u = saleUnit(r);
+        lines.push(`- ${saleQty(r)} × ${r.name || 'Item'}${u > 0 ? ` — ${money(u)} each` : ''}`);
+      });
+    });
+    return lines.join('\n');
+  }
+
+  async function copyText(text){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); return true; }
+    }catch(e){ /* fall through to the manual copy box */ }
+    prompt('Copy your list:', text);
+    return false;
+  }
+
+  /* ---------- regulars: rendering ---------- */
+  function regMatches(r){
+    if(regGroupFilter && r.group !== regGroupFilter) return false;
+    if(regSearchTerm){
+      const hay = [r.name, r.store, r.group].join(' ').toLowerCase();
+      if(!hay.includes(regSearchTerm.toLowerCase())) return false;
+    }
+    return true;
+  }
+
+  function regDueCount(){
+    return state.regulars.filter(r => { const d = daysUntilDue(r); return d !== null && d <= 30; }).length;
+  }
+
+  function renderRegStats(){
+    const regs = state.regulars;
+    let yearly = 0;
+    regs.forEach(r => { if(r.everyDays > 0) yearly += parsePrice(r.price) * r.qty * 365 / r.everyDays; });
+    document.getElementById('stats').innerHTML = `
+      <div class="stat-tag"><b>${regs.length}</b>regulars</div>
+      <div class="stat-tag spend"><b>${regDueCount()}</b>due in 30d</div>
+      <div class="stat-tag done"><b>${money(Math.round(yearly))}</b>est. / year</div>
+    `;
+  }
+
+  function saleLineHTML(r){
+    const d = saleDraft[r.id] || {};
+    const deal = dealInfo(r, d.price);
+    const qtyVal = d.qty !== undefined && d.qty !== '' ? d.qty : r.qty;
+    return `<div class="sale-line">
+      <label class="pick"><input type="checkbox" data-sale="pick" ${d.pick ? 'checked' : ''}> Stock up</label>
+      <label>Sale price <input class="price-input" type="text" inputmode="decimal" data-sale="price" value="${escapeAttr(d.price || '')}" placeholder="${escapeAttr(r.price || '$')}"></label>
+      <label>Qty <input class="qty-input" type="number" min="1" data-sale="qty" value="${escapeAttr(qtyVal)}"></label>
+      <span class="deal ${deal.cls}">${escapeAttr(deal.text)}</span>
+    </div>`;
+  }
+
+  function makeRegRow(r){
+    const di = dueInfo(r);
+    const row = document.createElement('div');
+    row.className = 'reg-row r-' + di.cls;
+    row.dataset.rid = r.id;
+    const meta = [];
+    if(r.lastPaid > 0) meta.push('last paid ' + money(r.lastPaid));
+    if(r.bestPrice > 0) meta.push('lowest ' + money(r.bestPrice));
+    row.innerHTML = `
+      <div class="field-item">
+        <input type="text" value="${escapeAttr(r.name)}" data-rfield="name" placeholder="Item">
+        ${meta.length ? `<div class="meta">${meta.join(' · ')}</div>` : ''}
+      </div>
+      <div class="field-store">
+        <input type="text" value="${escapeAttr(r.store)}" data-rfield="store" placeholder="Store">
+        ${r.link ? `<div><a href="${escapeAttr(r.link)}" target="_blank" rel="noopener">${escapeAttr(shortLink(r.link))}</a></div>` : ''}
+      </div>
+      <label class="fld fld-price"><span class="cap">Usual price</span><input class="price-input" type="text" inputmode="decimal" value="${escapeAttr(r.price)}" data-rfield="price" placeholder="Usual price"></label>
+      <label class="fld fld-qty"><span class="cap">Qty per purchase</span><input class="qty-input" type="number" min="1" value="${r.qty}" data-rfield="qty" title="Units you usually buy at a time"></label>
+      <label class="fld fld-every"><span class="cap">Reorder every</span><select class="every-select" data-rfield="every">${everyOptions(r.everyDays)}</select></label>
+      <div class="field-date">
+        <span class="cap">Last bought</span>
+        <input type="date" value="${escapeAttr(r.lastBought)}" data-rfield="lastBought" title="Last bought">
+        <div class="due ${di.cls}">${escapeAttr(di.text)}</div>
+      </div>
+      <div class="row-actions">
+        <button class="btn small ghost" data-action="reg-bought" title="Mark as bought today">Bought</button>
+        <button class="icon-btn" data-action="reg-link" title="Edit link">🔗</button>
+        <button class="icon-btn" data-action="reg-delete" title="Delete">✕</button>
+      </div>
+      ${saleMode ? saleLineHTML(r) : ''}
+    `;
+    return row;
+  }
+
+  function byDue(a, b){
+    const da = daysUntilDue(a), db = daysUntilDue(b);
+    return ((da === null ? 1e9 : da) - (db === null ? 1e9 : db)) || a.name.localeCompare(b.name);
+  }
+
+  function renderRegulars(){
+    const groups = [...new Set(state.regulars.map(r => r.group))].sort((a, b) => a.localeCompare(b));
+    if(regGroupFilter && !groups.includes(regGroupFilter)) regGroupFilter = '';
+    const chips = [{name:'', label:'All groups', n: state.regulars.length}]
+      .concat(groups.map(g => ({name:g, label:g, n: state.regulars.filter(r => r.group === g).length})));
+    document.getElementById('regGroupChips').innerHTML = chips.map(c =>
+      `<button class="chip${c.name === regGroupFilter ? ' active' : ''}" data-reggroup="${escapeAttr(c.name)}">${escapeAttr(c.label)} · ${c.n}</button>`
+    ).join('');
+    document.getElementById('regGroupList').innerHTML = groups.map(g => `<option value="${escapeAttr(g)}">`).join('');
+
+    const list = document.getElementById('regList');
+    list.innerHTML = '';
+    const shown = state.regulars.filter(regMatches);
+    if(!state.regulars.length || !shown.length){
+      const empty = document.createElement('div');
+      empty.className = 'empty-msg';
+      empty.textContent = state.regulars.length
+        ? '— no matching regulars —'
+        : 'No regulars yet. Add the things you keep rebuying (sunscreen, bike chain cleaner...) above.';
+      list.appendChild(empty);
+    }
+    if(shown.length){
+      const hd = document.createElement('div');
+      hd.className = 'reg-head';
+      hd.innerHTML = '<span>Item</span><span>Store</span><span>Usual price</span><span>Qty</span><span>Reorder</span><span>Last bought</span><span></span>';
+      list.appendChild(hd);
+    }
+    const byGroup = new Map();
+    shown.forEach(r => { if(!byGroup.has(r.group)) byGroup.set(r.group, []); byGroup.get(r.group).push(r); });
+    [...byGroup.keys()].sort((a, b) => a.localeCompare(b)).forEach(g => {
+      const items = byGroup.get(g).sort(byDue);
+      const div = document.createElement('div');
+      div.className = 'category';
+      const head = document.createElement('div');
+      head.className = 'cat-head';
+      head.innerHTML = `<div class="cat-tab">${escapeAttr(g)}</div><div class="cat-count">${items.length} item${items.length === 1 ? '' : 's'}</div>`;
+      div.appendChild(head);
+      items.forEach(r => div.appendChild(makeRegRow(r)));
+      list.appendChild(div);
+    });
+    updateSaleSummary();
+  }
+
+  function updateTabs(){
+    document.querySelectorAll('#tabs [data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+    document.getElementById('wishlistView').style.display = activeTab === 'wishlist' ? '' : 'none';
+    document.getElementById('regularsView').style.display = activeTab === 'regulars' ? '' : 'none';
+    document.getElementById('subline').textContent = activeTab === 'wishlist' ? '// idea → want → ordered → have' : '// things you buy on repeat';
+    const due = regDueCount();
+    document.getElementById('dueBadge').textContent = due > 0 ? String(due) : '';
   }
 
   /* ---------- filtering ---------- */
@@ -672,7 +1083,9 @@
   }
 
   function render(){
+    updateTabs();
     renderStats();
+    if(activeTab === 'regulars'){ renderRegulars(); return; }
     renderFilters();
     const container = document.getElementById('categories');
     container.innerHTML = '';
@@ -819,6 +1232,36 @@
       return;
     }
 
+    // Regulars: sale-mode inputs
+    if(t.dataset.sale){
+      const row = t.closest('.reg-row');
+      const id = row && row.dataset.rid;
+      const reg = id && state.regulars.find(x => x.id === id);
+      if(!reg) return;
+      const dr = saleDraft[id] || (saleDraft[id] = {pick:false, price:'', qty:''});
+      if(t.dataset.sale === 'pick') dr.pick = t.checked; else dr[t.dataset.sale] = t.value;
+      const dl = dealInfo(reg, dr.price);
+      const dealEl = row.querySelector('.deal');
+      if(dealEl){ dealEl.textContent = dl.text; dealEl.className = 'deal ' + dl.cls; }
+      updateSaleSummary();
+      return;
+    }
+
+    // Regulars: row fields. Text fields only update data (no rebuild) so typing is never interrupted.
+    const rfield = t.dataset.rfield;
+    if(rfield){
+      const row = t.closest('.reg-row');
+      const reg = row && state.regulars.find(x => x.id === row.dataset.rid);
+      if(!reg) return;
+      if(rfield === 'every'){ reg.everyDays = parseInt(t.value, 10) || 0; render(); queueSave(); return; }
+      if(rfield === 'lastBought') return;   // handled on "change" so half-typed dates don't trigger rebuilds
+      if(rfield === 'qty'){ reg.qty = Math.max(1, parseInt(t.value, 10) || 1); renderStats(); updateSaleSummary(); queueSave(); return; }
+      reg[rfield] = t.value;
+      if(rfield === 'price'){ renderStats(); updateSaleSummary(); }
+      queueSave();
+      return;
+    }
+
     const field = t.dataset.field;
     if(!field) return;
     const ticket = t.closest('.ticket');
@@ -842,6 +1285,29 @@
     const action = btn.dataset.action;
     const ticket = btn.closest('.ticket');
     const item = ticket ? state.items.find(i => i.id === ticket.dataset.id) : null;
+    const regRow = btn.closest('.reg-row');
+    const reg = regRow ? state.regulars.find(x => x.id === regRow.dataset.rid) : null;
+
+    if(action === 'reg-bought' && reg){
+      const raw = prompt(`What did you pay per unit for "${reg.name || 'this'}"? (leave as is to use the usual price)`, reg.price || '');
+      if(raw === null) return;
+      markBought(reg, parsePrice(raw), reg.qty);
+      saveToFirebase();
+      render();
+      return;
+    }
+    if(action === 'reg-link' && reg){
+      const url = prompt('Product / store link:', reg.link || '');
+      if(url !== null){ reg.link = url.trim(); saveToFirebase(); render(); }
+      return;
+    }
+    if(action === 'reg-delete' && reg){
+      state.regulars = state.regulars.filter(x => x.id !== reg.id);
+      delete saleDraft[reg.id];
+      saveToFirebase();
+      render();
+      return;
+    }
 
     if(action === 'add-item'){
       const cat = btn.dataset.cat;
@@ -993,6 +1459,106 @@
       saveToFirebase();
       render();
     }
+  });
+
+  /* ---------- regulars: static controls ---------- */
+  document.getElementById('raEvery').innerHTML = everyOptions(0);
+
+  document.getElementById('tabs').addEventListener('click', (e)=>{
+    const b = e.target.closest('[data-tab]');
+    if(!b) return;
+    activeTab = b.dataset.tab;
+    render();
+  });
+
+  document.getElementById('raAdd').addEventListener('click', ()=>{
+    const v = (id) => document.getElementById(id).value.trim();
+    const name = v('raName');
+    if(!name) return;
+    state.regulars.push({
+      id: uid(), group: v('raGroup') || 'General', name, store: v('raStore'), link: v('raLink'), price: v('raPrice'),
+      qty: Math.max(1, parseInt(v('raQty'), 10) || 1),
+      everyDays: parseInt(document.getElementById('raEvery').value, 10) || 0,
+      lastBought: v('raLast'), lastQty: 0, lastPaid: 0, bestPrice: 0
+    });
+    ['raName','raStore','raPrice','raLast','raGroup','raLink'].forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('raQty').value = '1';
+    document.getElementById('raEvery').value = '0';
+    saveToFirebase();
+    render();
+  });
+
+  document.getElementById('regSearch').addEventListener('input', (e)=>{
+    regSearchTerm = e.target.value;
+    renderRegulars();
+  });
+
+  document.getElementById('regGroupChips').addEventListener('click', (e)=>{
+    const b = e.target.closest('[data-reggroup]');
+    if(!b) return;
+    regGroupFilter = b.dataset.reggroup;
+    render();
+  });
+
+  document.getElementById('saleToggle').addEventListener('click', ()=>{
+    saleMode = !saleMode;
+    const btn = document.getElementById('saleToggle');
+    btn.textContent = saleMode ? 'Exit sale mode' : '🏷 Sale mode';
+    btn.classList.toggle('ghost', saleMode);
+    document.getElementById('salePanel').style.display = saleMode ? '' : 'none';
+    render();
+  });
+
+  document.getElementById('salePick').addEventListener('click', ()=>{
+    const windowDays = parseInt(document.getElementById('saleWindow').value, 10) || 90;
+    state.regulars.forEach(r => {
+      const d = daysUntilDue(r);
+      if(d !== null && d <= windowDays){
+        const dr = saleDraft[r.id] || (saleDraft[r.id] = {pick:false, price:'', qty:''});
+        dr.pick = true;
+      }
+    });
+    render();
+  });
+
+  document.getElementById('saleClear').addEventListener('click', ()=>{
+    Object.keys(saleDraft).forEach(id => { saleDraft[id].pick = false; });
+    render();
+  });
+
+  document.getElementById('saleCopy').addEventListener('click', async (e)=>{
+    if(!pickedRegs().length){ document.getElementById('saleSummary').textContent = 'Pick something first, then copy the list.'; return; }
+    const btn = e.currentTarget;
+    const copied = await copyText(saleListText());
+    if(copied){
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = 'Copy shopping list'; }, 1500);
+    }
+  });
+
+  document.getElementById('saleBought').addEventListener('click', ()=>{
+    const picked = pickedRegs();
+    if(!picked.length) return;
+    if(!confirm(`Mark ${picked.length} item${picked.length === 1 ? '' : 's'} as bought today at the prices you entered?`)) return;
+    picked.forEach(r => {
+      markBought(r, saleUnit(r), saleQty(r));
+      delete saleDraft[r.id];
+    });
+    saveToFirebase();
+    render();
+  });
+
+  // Date pickers: apply on "change" (when the date is committed), not on every keystroke.
+  document.addEventListener('change', (e)=>{
+    const t = e.target;
+    if(t.dataset.rfield !== 'lastBought') return;
+    const row = t.closest('.reg-row');
+    const reg = row && state.regulars.find(x => x.id === row.dataset.rid);
+    if(!reg) return;
+    reg.lastBought = t.value;
+    reg.lastQty = 0;   // a hand-entered date means "one normal purchase"
+    render();
+    queueSave();
   });
 
   // Apply a change from another device once editing is finished.
