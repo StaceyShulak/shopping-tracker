@@ -77,6 +77,10 @@
   .btn.ghost:hover{background:var(--ink);color:var(--card);}
   .btn.small{padding:5px 10px;font-size:0.68rem;}
 
+  .cat-filter{margin-bottom:12px;}
+  .result-count{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--muted);margin:0 0 14px;}
+  .result-count:empty{display:none;}
+
   .category{margin-bottom:26px;}
   .cat-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
   .cat-tab{
@@ -239,7 +243,7 @@
   </header>
 
   <div class="toolbar">
-    <input id="search" type="text" placeholder="Search items, stores, notes...">
+    <input id="search" type="search" placeholder="Search everything...">
     <div class="chip-row" id="viewChips">
       <button class="chip active" data-view="category">By category</button>
       <button class="chip" data-view="store">By store</button>
@@ -254,6 +258,9 @@
     <button class="btn ghost small" id="clearPurchased">Clear owned</button>
     <button class="btn ghost small" id="signOutBtn">Sign Out</button>
   </div>
+
+  <div class="chip-row cat-filter" id="catChips"></div>
+  <div class="result-count" id="resultCount"></div>
 
   <div id="categories"></div>
 
@@ -317,6 +324,7 @@
   let state = { items: [], categories: [...DEFAULT_CATEGORIES], budgets: [], saved: 0, letGoCount: 0 };
   let statusFilter = "all";
   let viewMode = "category";
+  let categoryFilter = "";   // "" = all categories
   let searchTerm = "";
   let currentUser = null;
   let unsubscribeSnapshot = null;
@@ -482,6 +490,7 @@
 
   /* ---------- filtering ---------- */
   function itemMatchesFilters(it){
+    if(categoryFilter && it.category !== categoryFilter) return false;
     if(statusFilter !== 'all' && it.status !== statusFilter) return false;
     if(searchTerm){
       const hay = [it.item, it.store, it.notes, it.category].join(' ').toLowerCase();
@@ -491,6 +500,20 @@
   }
 
   /* ---------- rendering ---------- */
+  function anyFilterActive(){ return !!(categoryFilter || statusFilter !== 'all' || searchTerm); }
+
+  function renderFilters(){
+    if(categoryFilter && !state.categories.includes(categoryFilter)) categoryFilter = '';
+    const chips = [{name:'', label:'All categories', n: state.items.length}]
+      .concat(state.categories.map(c => ({name:c, label:c, n: state.items.filter(i => i.category === c).length})));
+    document.getElementById('catChips').innerHTML = chips.map(c =>
+      `<button class="chip${c.name === categoryFilter ? ' active' : ''}" data-catfilter="${escapeAttr(c.name)}">${escapeAttr(c.label)} · ${c.n}</button>`
+    ).join('');
+    const shown = state.items.filter(itemMatchesFilters).length;
+    document.getElementById('resultCount').textContent =
+      anyFilterActive() ? `Showing ${shown} of ${state.items.length} item${state.items.length === 1 ? '' : 's'}` : '';
+  }
+
   function ticketInner(it, ws, showCategory){
     const statusOpts = STATUSES.map(s => `<option value="${s.key}" ${it.status === s.key ? 'selected' : ''}>${s.label}</option>`).join('');
     const storeInput = `<input class="store-name" type="text" value="${escapeAttr(it.store)}" placeholder="Store name" data-field="store">`;
@@ -541,9 +564,12 @@
   }
 
   function renderByCategory(container){
-    state.categories.forEach(cat => {
+    const cats = categoryFilter ? state.categories.filter(c => c === categoryFilter) : state.categories;
+    cats.forEach(cat => {
       const items = state.items.filter(i => i.category === cat).filter(itemMatchesFilters);
       const allInCat = state.items.filter(i => i.category === cat);
+      // While searching or filtering, drop categories with nothing to show (unless one was picked on purpose).
+      if(items.length === 0 && anyFilterActive() && !categoryFilter) return;
       const hasBudget = getBudget(cat) > 0;
 
       const catDiv = document.createElement('div');
@@ -602,6 +628,12 @@
 
       container.appendChild(catDiv);
     });
+    if(!container.children.length && state.categories.length){
+      const empty = document.createElement('div');
+      empty.className = 'empty-msg';
+      empty.textContent = '— no matching items —';
+      container.appendChild(empty);
+    }
   }
 
   function renderByStore(container){
@@ -641,6 +673,7 @@
 
   function render(){
     renderStats();
+    renderFilters();
     const container = document.getElementById('categories');
     container.innerHTML = '';
     if(viewMode === 'store') renderByStore(container); else renderByCategory(container);
@@ -934,6 +967,13 @@
     statusFilter = e.target.dataset.status;
     document.querySelectorAll('#statusChips .chip').forEach(c => c.classList.remove('active'));
     e.target.classList.add('active');
+    render();
+  });
+
+  document.getElementById('catChips').addEventListener('click', (e)=>{
+    const b = e.target.closest('[data-catfilter]');
+    if(!b) return;
+    categoryFilter = b.dataset.catfilter;
     render();
   });
 
