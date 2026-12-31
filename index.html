@@ -17,6 +17,7 @@
     --brick-dark:#8f2d23;
     --forest:#4a6741;
     --forest-dark:#374d33;
+    --teal:#2f5d6b;
     --line:#d8d1c0;
   }
   *{box-sizing:border-box;}
@@ -30,7 +31,7 @@
     min-height:100vh;
     padding:28px 16px 80px;
   }
-  .wrap{max-width:920px;margin:0 auto;}
+  .wrap{max-width:960px;margin:0 auto;}
 
   header{
     display:flex;align-items:flex-end;justify-content:space-between;
@@ -50,7 +51,9 @@
   }
   .stat-tag b{display:block;font-size:1.05rem;font-family:'Oswald',sans-serif;}
   .stat-tag.spend{background:var(--brick);}
+  .stat-tag.ordered{background:var(--teal);}
   .stat-tag.done{background:var(--forest);}
+  .stat-tag.saved{background:var(--forest-dark);}
 
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center;}
   input, select, textarea{
@@ -82,10 +85,26 @@
     clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
   }
   .cat-count{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--muted);}
-  .cat-head .btn{margin-left:auto;}
+  .cat-actions{margin-left:auto;display:flex;gap:6px;}
 
+  /* Budget bar */
+  .budget{margin:0 0 12px;}
+  .budget:empty{display:none;}
+  .bar{height:12px;display:flex;background:var(--card);border:1.5px solid var(--ink);border-radius:2px;overflow:hidden;}
+  .bar .seg{display:block;height:100%;}
+  .bar .committed{background:var(--forest);}
+  .bar .planned{background:repeating-linear-gradient(135deg,#9db594 0 5px,#c3d1bb 5px 10px);}
+  .bar.over .committed{background:var(--brick-dark);}
+  .bar.over .planned{background:repeating-linear-gradient(135deg,#c9786e 0 5px,#e4b5ae 5px 10px);}
+  .budget-label{
+    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:5px;
+    font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--ink-soft);
+  }
+  .over-txt{color:var(--brick);font-weight:600;}
+
+  /* Ticket rows */
   .ticket{
-    display:grid;grid-template-columns: 26px 1.6fr 1fr 1.4fr 90px auto auto;
+    display:grid;grid-template-columns: 104px 1.6fr 1fr 1.3fr 84px 76px 96px;
     gap:10px;align-items:center;background:var(--card);border:1.5px dashed var(--ink);
     border-left:5px solid var(--forest);border-radius:2px;padding:10px 12px;margin-bottom:8px;position:relative;
   }
@@ -95,27 +114,42 @@
   }
   .ticket::before{top:-8px;}
   .ticket::after{bottom:-8px;}
-  .ticket.purchased{border-left-color:var(--muted);opacity:0.6;}
-  .ticket.purchased .field-item input{text-decoration:line-through;color:var(--muted);}
-  .ticket.priority-high{border-left-color:var(--brick);}
+  .ticket.st-idea{border-left-color:var(--muted);}
+  .ticket.st-want{border-left-color:var(--forest);}
+  .ticket.st-ordered{border-left-color:var(--teal);}
+  .ticket.st-have{border-left-color:var(--muted);opacity:0.6;}
+  .ticket.st-have .field-item input{text-decoration:line-through;color:var(--muted);}
+  .ticket.priority-high:not(.st-have){border-left-color:var(--brick);}
 
-  @media (max-width:760px){
-    .ticket{grid-template-columns: 22px 1fr;}
-  }
+  .status-select{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:600;width:100%;padding:7px 4px;}
+  .status-select.st-idea{background:#efe9d8;}
+  .status-select.st-ordered{background:#dce9ec;}
+  .status-select.st-have{background:#dfe8da;}
 
-  .field-item input{font-weight:600;}
+  .field-item input{font-weight:600;width:100%;}
+  .field-store input, .field-notes input{width:100%;}
   .field-store a{color:var(--forest-dark);font-size:0.8rem;word-break:break-all;}
   .field-store input{font-size:0.82rem;}
   .field-notes input{font-size:0.82rem;color:var(--ink-soft);}
-  .price-input{font-family:'IBM Plex Mono',monospace;width:80px;}
-  .priority-select{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;padding:6px 4px;}
-  .row-actions{display:flex;gap:6px;}
+  .price-input{font-family:'IBM Plex Mono',monospace;width:100%;}
+  .priority-select{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;padding:6px 4px;width:100%;}
+  .row-actions{display:flex;gap:6px;justify-content:flex-end;}
   .icon-btn{background:none;border:none;cursor:pointer;font-size:1rem;color:var(--muted);padding:2px 4px;}
   .icon-btn:hover{color:var(--brick);}
+  .meta{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);margin-top:3px;}
 
-  .add-row{display:grid;grid-template-columns: 1.6fr 1fr 1.4fr 90px 110px auto;gap:8px;margin-top:6px;}
-  .add-row input{width:100%;}
-  @media (max-width:760px){ .add-row{grid-template-columns:1fr 1fr;} }
+  /* Cooling-off */
+  .wait{
+    margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  }
+  .wait.locked{color:var(--teal);font-weight:600;}
+  .wait.ready{color:var(--brick);font-weight:600;}
+  .link-btn{background:none;border:none;padding:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer;}
+  .link-btn:hover{color:var(--brick);}
+
+  .add-row{display:grid;grid-template-columns: 1.6fr 1fr 1.4fr 90px 120px 122px auto;gap:8px;margin-top:6px;}
+  .add-row input, .add-row select{width:100%;}
 
   .add-category-row{display:flex;gap:8px;margin:24px 0;border-top:3px dashed var(--line);padding-top:20px;}
   .add-category-row input{flex:1;}
@@ -135,6 +169,47 @@
   #authBox .err{color:var(--brick);font-size:0.8rem;font-family:'IBM Plex Mono',monospace;min-height:1.2em;margin-top:8px;}
   .auth-toggle{font-size:0.8rem;color:var(--ink-soft);margin-top:12px;cursor:pointer;}
   .auth-toggle a{color:var(--forest);text-decoration:none;}
+
+  /* Phone layout: each row becomes a card */
+  @media (max-width:760px){
+    body{padding:18px 12px 80px;}
+    /* 16px stops iOS Safari zooming the page when a field is focused */
+    input, select, textarea{font-size:16px;}
+    .title-block h1{font-size:1.7rem;}
+    .toolbar #search{flex-basis:100%;}
+    .chip-row{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:2px;}
+    .chip{white-space:nowrap;flex:0 0 auto;}
+    .cat-head{flex-wrap:wrap;}
+    .cat-actions{width:100%;margin-left:0;}
+
+    .ticket{
+      grid-template-columns:1fr 1fr;
+      grid-template-areas:
+        "item item"
+        "status prio"
+        "store store"
+        "notes notes"
+        "price actions";
+      gap:8px;padding:12px;
+    }
+    .ticket .status-select{grid-area:status;font-size:0.8rem;}
+    .ticket .field-item{grid-area:item;}
+    .ticket .field-store{grid-area:store;}
+    .ticket .field-notes{grid-area:notes;}
+    .ticket .price-input{grid-area:price;}
+    .ticket .priority-select{grid-area:prio;font-size:0.8rem;}
+    .ticket .row-actions{grid-area:actions;justify-content:flex-end;}
+    .icon-btn{font-size:1.3rem;padding:6px 10px;}
+
+    .add-row{grid-template-columns:1fr 1fr;}
+    .add-row [data-newfield="item"]{order:1;grid-column:1 / -1;}
+    .add-row [data-newfield="store"]{order:2;}
+    .add-row [data-newfield="price"]{order:3;}
+    .add-row [data-newfield="notes"]{order:4;grid-column:1 / -1;}
+    .add-row [data-newfield="link"]{order:5;grid-column:1 / -1;}
+    .add-row [data-newfield="cool"]{order:6;grid-column:1 / -1;}
+    .add-row .btn{order:7;grid-column:1 / -1;padding:12px 16px;}
+  }
 </style>
 </head>
 <body>
@@ -157,7 +232,7 @@
   <header>
     <div class="title-block">
       <h1>Shopping Tracker</h1>
-      <div class="sub">// pending purchases, sorted by category</div>
+      <div class="sub">// idea → want → ordered → have</div>
       <div id="syncStatus"></div>
     </div>
     <div class="stats" id="stats"></div>
@@ -165,12 +240,18 @@
 
   <div class="toolbar">
     <input id="search" type="text" placeholder="Search items, stores, notes...">
+    <div class="chip-row" id="viewChips">
+      <button class="chip active" data-view="category">By category</button>
+      <button class="chip" data-view="store">By store</button>
+    </div>
     <div class="chip-row" id="statusChips">
       <button class="chip active" data-status="all">All</button>
-      <button class="chip" data-status="open">To Buy</button>
-      <button class="chip" data-status="purchased">Purchased</button>
+      <button class="chip" data-status="idea">Idea</button>
+      <button class="chip" data-status="want">Want</button>
+      <button class="chip" data-status="ordered">Ordered</button>
+      <button class="chip" data-status="have">Have</button>
     </div>
-    <button class="btn ghost small" id="clearPurchased">Clear purchased</button>
+    <button class="btn ghost small" id="clearPurchased">Clear owned</button>
     <button class="btn ghost small" id="signOutBtn">Sign Out</button>
   </div>
 
@@ -196,7 +277,7 @@
     projectId: "shopping-tracker-d1a0a",
     storageBucket: "shopping-tracker-d1a0a.firebasestorage.app",
     messagingSenderId: "857711768144",
-    appId: "1:857711768144:web:55e0d850541a24584d1755"
+    appId: "1:857711768144:web:da35c461172e6a1d4d1755"
   };
 
   const app = initializeApp(firebaseConfig);
@@ -224,11 +305,25 @@
     {category:"Presents / Gifts", item:"Special occasion gifts", store:"", link:"", notes:"General placeholder", price:"", priority:"low"}
   ];
 
-  let state = { items: [], categories: [...DEFAULT_CATEGORIES] };
+  const STATUSES = [
+    {key:'idea',    label:'Idea'},
+    {key:'want',    label:'Want'},
+    {key:'ordered', label:'Ordered'},
+    {key:'have',    label:'Have'}
+  ];
+  const STATUS_KEYS = STATUSES.map(s => s.key);
+  const HOUR = 36e5, DAY = 864e5;
+
+  let state = { items: [], categories: [...DEFAULT_CATEGORIES], budgets: [], saved: 0, letGoCount: 0 };
   let statusFilter = "all";
+  let viewMode = "category";
   let searchTerm = "";
   let currentUser = null;
   let unsubscribeSnapshot = null;
+  let saveTimer = null;
+  let deferredRemote = null;
+  const drafts = {};              // half-typed "new item" rows, kept across re-renders
+  const recentSaves = new Set();  // fingerprints of what this device wrote (to recognise its own echoes)
 
   function uid(){ return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
@@ -237,37 +332,18 @@
     if(el) el.textContent = msg;
   }
 
-  function money(v){
-    const n = parseFloat(v);
-    if(isNaN(n)) return "";
-    return n.toLocaleString('en-US', {style:'currency', currency:'USD'});
+  /* ---------- helpers ---------- */
+  function parsePrice(v){
+    const n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isNaN(n) ? 0 : n;
   }
 
-  function computeStats(){
-    const total = state.items.length;
-    const purchased = state.items.filter(i=>i.purchased).length;
-    const open = total - purchased;
-    const spend = state.items.filter(i=>!i.purchased).reduce((s,i)=> s + (parseFloat(i.price)||0), 0);
-    return {total, purchased, open, spend};
+  function money(n){
+    return Number(n || 0).toLocaleString('en-US', {style:'currency', currency:'USD', minimumFractionDigits:0, maximumFractionDigits:2});
   }
 
-  function renderStats(){
-    const s = computeStats();
-    document.getElementById('stats').innerHTML = `
-      <div class="stat-tag"><b>${s.open}</b>to buy</div>
-      <div class="stat-tag done"><b>${s.purchased}</b>done</div>
-      <div class="stat-tag spend"><b>${s.spend ? money(s.spend) : '$0'}</b>est. left</div>
-    `;
-  }
-
-  function itemMatchesFilters(it){
-    if(statusFilter === 'open' && it.purchased) return false;
-    if(statusFilter === 'purchased' && !it.purchased) return false;
-    if(searchTerm){
-      const hay = [it.item, it.store, it.notes, it.category].join(' ').toLowerCase();
-      if(!hay.includes(searchTerm.toLowerCase())) return false;
-    }
-    return true;
+  function escapeAttr(s){
+    return (s===undefined||s===null?'':String(s)).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
 
   function shortLink(url){
@@ -277,18 +353,198 @@
     }catch(e){ return url; }
   }
 
-  function escapeAttr(s){
-    return (s===undefined||s===null?'':String(s)).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  function stable(v){
+    if(Array.isArray(v)) return '[' + v.map(stable).join(',') + ']';
+    if(v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}';
+    return JSON.stringify(v === undefined ? null : v);
   }
 
-  function render(){
-    renderStats();
-    const container = document.getElementById('categories');
-    container.innerHTML = '';
+  function rememberSave(s){
+    recentSaves.add(stable(s));
+    if(recentSaves.size > 30) recentSaves.delete(recentSaves.values().next().value);
+  }
 
+  function isEditing(){
+    const a = document.activeElement;
+    if(!a || a === document.body || !a.closest('#app')) return false;
+    return a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT';
+  }
+
+  /* Brings older saved data (checkbox-only items, no budgets) up to the current shape. */
+  function normalize(s){
+    s = s || {};
+    s.items = Array.isArray(s.items) ? s.items : [];
+    s.categories = Array.isArray(s.categories) ? s.categories : [...DEFAULT_CATEGORIES];
+    s.budgets = Array.isArray(s.budgets) ? s.budgets : [];
+    s.saved = Number(s.saved) || 0;
+    s.letGoCount = Number(s.letGoCount) || 0;
+    s.items.forEach(it => {
+      if(!STATUS_KEYS.includes(it.status)) it.status = it.purchased ? 'have' : 'want';
+      it.purchased = it.status === 'have';
+      if(typeof it.waitUntil !== 'string') it.waitUntil = '';
+      it.decided = !!it.decided;
+    });
+    return s;
+  }
+
+  function getBudget(cat){
+    const b = state.budgets.find(x => x.cat === cat);
+    return b ? Number(b.amount) || 0 : 0;
+  }
+  function setBudget(cat, amount){
+    state.budgets = state.budgets.filter(x => x.cat !== cat);
+    if(amount > 0) state.budgets.push({cat, amount});
+  }
+
+  /* ---------- cooling-off ---------- */
+  function waitState(it){
+    if(!it.waitUntil || it.decided) return null;
+    if(it.status === 'ordered' || it.status === 'have') return null;
+    const ms = Date.parse(it.waitUntil) - Date.now();
+    if(isNaN(ms)) return null;
+    return ms > 0 ? {locked:true, ms} : {locked:false, ms:0};
+  }
+
+  function fmtLeft(ms){
+    ms += 59999; // round up to the next minute so a fresh 30-day timer reads "30d", not "29d 23h"
+    const d =Math.floor(ms / DAY), h = Math.floor((ms % DAY) / HOUR), m = Math.floor((ms % HOUR) / 6e4);
+    if(d > 0) return d + 'd ' + h + 'h';
+    if(h > 0) return h + 'h ' + m + 'm';
+    return Math.max(1, m) + 'm';
+  }
+
+  // "30/30 rule": over $30 wait 30 hours, over $100 wait 30 days.
+  function coolMs(choice, price){
+    switch(choice){
+      case 'none': return 0;
+      case '24h': return DAY;
+      case '7d': return 7 * DAY;
+      case '30d': return 30 * DAY;
+      default: {
+        const p = parsePrice(price);
+        return p > 100 ? 30 * DAY : p > 30 ? 30 * HOUR : 0;
+      }
+    }
+  }
+
+  /* ---------- stats / budgets ---------- */
+  function computeStats(){
+    let toBuy = 0, ordered = 0, have = 0, left = 0;
+    state.items.forEach(it => {
+      if(it.status === 'have'){ have++; return; }
+      if(it.status === 'ordered') ordered++; else toBuy++;
+      left += parsePrice(it.price);
+    });
+    return {toBuy, ordered, have, left};
+  }
+
+  function renderStats(){
+    const s = computeStats();
+    document.getElementById('stats').innerHTML = `
+      <div class="stat-tag"><b>${s.toBuy}</b>to buy</div>
+      <div class="stat-tag ordered"><b>${s.ordered}</b>ordered</div>
+      <div class="stat-tag done"><b>${s.have}</b>have</div>
+      <div class="stat-tag spend"><b>${money(s.left)}</b>est. left</div>
+      ${state.saved > 0 ? `<div class="stat-tag saved"><b>${money(state.saved)}</b>saved</div>` : ''}
+    `;
+  }
+
+  function budgetInner(cat){
+    let committed = 0, planned = 0;
+    state.items.filter(i => i.category === cat).forEach(i => {
+      const p = parsePrice(i.price);
+      if(i.status === 'ordered' || i.status === 'have') committed += p; else planned += p;
+    });
+    const total = committed + planned;
+    const budget = getBudget(cat);
+    const detail = `${money(committed)} committed · ${money(planned)} planned`;
+    if(budget > 0){
+      const denom = Math.max(budget, total);
+      const over = total > budget;
+      return `
+        <div class="bar${over ? ' over' : ''}">
+          <span class="seg committed" style="width:${(committed / denom * 100).toFixed(2)}%"></span>
+          <span class="seg planned" style="width:${(planned / denom * 100).toFixed(2)}%"></span>
+        </div>
+        <div class="budget-label">
+          <span>${detail}</span>
+          <span class="${over ? 'over-txt' : ''}">${over ? 'Over by ' + money(total - budget) : money(budget - total) + ' left'} of ${money(budget)}</span>
+        </div>`;
+    }
+    if(total > 0) return `<div class="budget-label"><span>${detail}</span></div>`;
+    return '';
+  }
+
+  // Refresh the bars without rebuilding the page, so typing a price never disturbs focus.
+  function updateBudgetsInPlace(){
+    document.querySelectorAll('[data-budget-cat]').forEach(el => { el.innerHTML = budgetInner(el.dataset.budgetCat); });
+  }
+
+  /* ---------- filtering ---------- */
+  function itemMatchesFilters(it){
+    if(statusFilter !== 'all' && it.status !== statusFilter) return false;
+    if(searchTerm){
+      const hay = [it.item, it.store, it.notes, it.category].join(' ').toLowerCase();
+      if(!hay.includes(searchTerm.toLowerCase())) return false;
+    }
+    return true;
+  }
+
+  /* ---------- rendering ---------- */
+  function ticketInner(it, ws, showCategory){
+    const statusOpts = STATUSES.map(s => `<option value="${s.key}" ${it.status === s.key ? 'selected' : ''}>${s.label}</option>`).join('');
+    const storeInput = `<input class="store-name" type="text" value="${escapeAttr(it.store)}" placeholder="Store name" data-field="store">`;
+    const storeContent = it.link
+      ? `${storeInput}<div><a href="${escapeAttr(it.link)}" target="_blank" rel="noopener">${escapeAttr(shortLink(it.link))}</a></div>`
+      : storeInput;
+
+    let wait = '';
+    if(ws && ws.locked){
+      wait = `<div class="wait locked" title="Cooling off: sleep on it before buying">⏳ ${fmtLeft(ws.ms)} left <button class="link-btn" data-action="skip-wait">skip</button></div>`;
+    } else if(ws){
+      wait = `<div class="wait ready">Ready to decide
+        <button class="btn small" data-action="keep-item">Still want it</button>
+        <button class="btn ghost small" data-action="let-go">Let it go</button></div>`;
+    }
+    const canStartWait = (it.status === 'idea' || it.status === 'want') && !(ws && ws.locked);
+
+    return `
+      <select class="status-select st-${it.status}" data-field="status">${statusOpts}</select>
+      <div class="field-item">
+        <input type="text" value="${escapeAttr(it.item)}" data-field="item" placeholder="Item">
+        ${showCategory ? `<div class="meta">in ${escapeAttr(it.category)}</div>` : ''}
+        ${wait}
+      </div>
+      <div class="field-store">${storeContent}</div>
+      <div class="field-notes"><input type="text" value="${escapeAttr(it.notes)}" data-field="notes" placeholder="Size / color / qty / notes"></div>
+      <input class="price-input" type="text" inputmode="decimal" value="${escapeAttr(it.price)}" data-field="price" placeholder="Price">
+      <select class="priority-select" data-field="priority">
+        <option value="low" ${it.priority==='low'?'selected':''}>Low</option>
+        <option value="medium" ${it.priority==='medium'?'selected':''}>Med</option>
+        <option value="high" ${it.priority==='high'?'selected':''}>High</option>
+      </select>
+      <div class="row-actions">
+        ${canStartWait ? '<button class="icon-btn" data-action="start-wait" title="Start a cooling-off timer">⏳</button>' : ''}
+        <button class="icon-btn" data-action="edit-link" title="Edit link">🔗</button>
+        <button class="icon-btn" data-action="delete-item" title="Delete item">✕</button>
+      </div>
+    `;
+  }
+
+  function makeTicket(it, showCategory){
+    const ws = waitState(it);
+    const t = document.createElement('div');
+    t.className = 'ticket st-' + it.status + (it.priority === 'high' ? ' priority-high' : '');
+    t.dataset.id = it.id;
+    t.innerHTML = ticketInner(it, ws, showCategory);
+    return t;
+  }
+
+  function renderByCategory(container){
     state.categories.forEach(cat => {
       const items = state.items.filter(i => i.category === cat).filter(itemMatchesFilters);
       const allInCat = state.items.filter(i => i.category === cat);
+      const hasBudget = getBudget(cat) > 0;
 
       const catDiv = document.createElement('div');
       catDiv.className = 'category';
@@ -296,11 +552,20 @@
       const head = document.createElement('div');
       head.className = 'cat-head';
       head.innerHTML = `
-        <div class="cat-tab">${cat}</div>
-        <div class="cat-count">${allInCat.filter(i=>!i.purchased).length} open / ${allInCat.length} total</div>
-        <button class="btn ghost small" data-action="delete-cat" data-cat="${cat}">Remove category</button>
+        <div class="cat-tab">${escapeAttr(cat)}</div>
+        <div class="cat-count">${allInCat.filter(i => i.status !== 'have').length} open / ${allInCat.length} total</div>
+        <div class="cat-actions">
+          <button class="btn ghost small" data-action="set-budget" data-cat="${escapeAttr(cat)}">${hasBudget ? 'Edit budget' : 'Set budget'}</button>
+          <button class="btn ghost small" data-action="delete-cat" data-cat="${escapeAttr(cat)}">Remove category</button>
+        </div>
       `;
       catDiv.appendChild(head);
+
+      const budget = document.createElement('div');
+      budget.className = 'budget';
+      budget.dataset.budgetCat = cat;
+      budget.innerHTML = budgetInner(cat);
+      catDiv.appendChild(budget);
 
       if(items.length === 0){
         const empty = document.createElement('div');
@@ -309,56 +574,89 @@
         catDiv.appendChild(empty);
       }
 
-      items.forEach(it => {
-        const t = document.createElement('div');
-        t.className = 'ticket' + (it.purchased ? ' purchased' : '') + (it.priority === 'high' ? ' priority-high' : '');
-        t.dataset.id = it.id;
-
-        const storeContent = it.link
-          ? `<input class="store-name" type="text" value="${escapeAttr(it.store)}" placeholder="Store name" data-field="store">
-             <div><a href="${escapeAttr(it.link)}" target="_blank" rel="noopener">${escapeAttr(shortLink(it.link))}</a></div>`
-          : `<input class="store-name" type="text" value="${escapeAttr(it.store)}" placeholder="Store name" data-field="store">`;
-
-        t.innerHTML = `
-          <input type="checkbox" ${it.purchased ? 'checked' : ''} data-field="purchased" title="Mark purchased">
-          <div class="field-item"><input type="text" value="${escapeAttr(it.item)}" data-field="item" placeholder="Item"></div>
-          <div class="field-store">${storeContent}</div>
-          <div class="field-notes"><input type="text" value="${escapeAttr(it.notes)}" data-field="notes" placeholder="Size / color / qty / notes"></div>
-          <input class="price-input" type="text" value="${escapeAttr(it.price)}" data-field="price" placeholder="Price">
-          <select class="priority-select" data-field="priority">
-            <option value="low" ${it.priority==='low'?'selected':''}>Low</option>
-            <option value="medium" ${it.priority==='medium'?'selected':''}>Med</option>
-            <option value="high" ${it.priority==='high'?'selected':''}>High</option>
-          </select>
-          <div class="row-actions">
-            <button class="icon-btn" data-action="edit-link" title="Edit link">🔗</button>
-            <button class="icon-btn" data-action="delete-item" title="Delete item">✕</button>
-          </div>
-        `;
-        catDiv.appendChild(t);
-      });
+      items.forEach(it => catDiv.appendChild(makeTicket(it, false)));
 
       const addRow = document.createElement('div');
       addRow.className = 'add-row';
+      addRow.dataset.cat = cat;
       addRow.innerHTML = `
         <input type="text" placeholder="New item name" data-newfield="item">
         <input type="text" placeholder="Store" data-newfield="store">
         <input type="text" placeholder="Size / color / qty / notes" data-newfield="notes">
-        <input type="text" placeholder="Price" data-newfield="price">
+        <input type="text" inputmode="decimal" placeholder="Price" data-newfield="price">
         <input type="text" placeholder="Link (optional)" data-newfield="link">
-        <button class="btn small" data-action="add-item" data-cat="${cat}">+ Add</button>
+        <select data-newfield="cool" title="Cooling-off timer. Auto = 30/30 rule: over $30 wait 30 hours, over $100 wait 30 days">
+          <option value="auto">Auto wait</option>
+          <option value="none">No wait</option>
+          <option value="24h">Wait 24h</option>
+          <option value="7d">Wait 7d</option>
+          <option value="30d">Wait 30d</option>
+        </select>
+        <button class="btn small" data-action="add-item" data-cat="${escapeAttr(cat)}">+ Add</button>
       `;
+      const d = drafts[cat] || {};
+      addRow.querySelectorAll('[data-newfield]').forEach(el => {
+        if(d[el.dataset.newfield] !== undefined) el.value = d[el.dataset.newfield];
+      });
       catDiv.appendChild(addRow);
 
       container.appendChild(catDiv);
     });
   }
 
+  function renderByStore(container){
+    const groups = new Map();
+    state.items.filter(itemMatchesFilters).forEach(it => {
+      const name = (it.store || '').trim();
+      const key = name.toLowerCase();
+      if(!groups.has(key)) groups.set(key, {key, name: name || 'No store yet', items: []});
+      groups.get(key).items.push(it);
+    });
+    const list = [...groups.values()].sort((a, b) =>
+      a.key === '' ? 1 : b.key === '' ? -1 : a.name.localeCompare(b.name));
+
+    if(list.length === 0){
+      const empty = document.createElement('div');
+      empty.className = 'empty-msg';
+      empty.textContent = '— no matching items —';
+      container.appendChild(empty);
+      return;
+    }
+
+    list.forEach(g => {
+      const total = g.items.reduce((s, i) => s + parsePrice(i.price), 0);
+      const catDiv = document.createElement('div');
+      catDiv.className = 'category';
+      const head = document.createElement('div');
+      head.className = 'cat-head';
+      head.innerHTML = `
+        <div class="cat-tab">${escapeAttr(g.name)}</div>
+        <div class="cat-count">${g.items.length} item${g.items.length === 1 ? '' : 's'}${total > 0 ? ' · ' + money(total) : ''}</div>
+      `;
+      catDiv.appendChild(head);
+      g.items.forEach(it => catDiv.appendChild(makeTicket(it, true)));
+      container.appendChild(catDiv);
+    });
+  }
+
+  function render(){
+    renderStats();
+    const container = document.getElementById('categories');
+    container.innerHTML = '';
+    if(viewMode === 'store') renderByStore(container); else renderByCategory(container);
+  }
+
+  /* ---------- saving / syncing ---------- */
   async function saveToFirebase(){
+    clearTimeout(saveTimer);
+    saveTimer = null;
     if(!currentUser) return;
+    deferredRemote = null;           // what we are writing now supersedes anything held back
     setSyncStatus('saving...');
+    const snapshot = JSON.parse(JSON.stringify(state));
+    rememberSave(snapshot);
     try {
-      await setDoc(doc(db, 'users', currentUser.uid, 'lists', 'main'), state);
+      await setDoc(doc(db, 'users', currentUser.uid, 'lists', 'main'), snapshot);
       setSyncStatus('saved ' + new Date().toLocaleTimeString());
     } catch(e) {
       setSyncStatus('save failed');
@@ -366,26 +664,50 @@
     }
   }
 
+  function queueSave(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { saveTimer = null; saveToFirebase(); }, 400);
+  }
+
+  function flushDeferred(){
+    if(!deferredRemote || isEditing() || saveTimer) return;
+    const r = deferredRemote;
+    deferredRemote = null;
+    if(recentSaves.has(stable(r))) return;
+    state = r;
+    render();
+    setSyncStatus('synced');
+  }
+
   function setupRealtimeListener(){
     if(unsubscribeSnapshot) unsubscribeSnapshot();
     if(!currentUser) return;
+    recentSaves.clear();
+    deferredRemote = null;
 
     setSyncStatus('syncing...');
     unsubscribeSnapshot = onSnapshot(doc(db, 'users', currentUser.uid, 'lists', 'main'), (docSnap) => {
-      // Firestore fires this listener immediately from local cache for our own
-      // writes (before the server has even confirmed them), then again once
-      // confirmed. Re-rendering on that local echo is what was causing every
-      // keystroke to wipe and rebuild the whole list, killing focus. Skip it —
-      // we already have the latest state locally when we wrote it ourselves.
+      // Local-cache echo of a write that has not reached the server yet.
       if(docSnap.metadata.hasPendingWrites) return;
 
-      if(docSnap.exists()){
-        state = docSnap.data();
-      } else {
-        state.items = SEED_ITEMS.map(it => ({ id: uid(), purchased:false, dateAdded: new Date().toISOString().slice(0,10), ...it }));
-        state.categories = [...DEFAULT_CATEGORIES];
+      if(!docSnap.exists()){
+        state = normalize({
+          items: SEED_ITEMS.map(it => ({ id: uid(), purchased:false, dateAdded: new Date().toISOString().slice(0,10), ...it })),
+          categories: [...DEFAULT_CATEGORIES]
+        });
         saveToFirebase();
+        render();
+        setSyncStatus('synced');
+        return;
       }
+
+      const remote = normalize(docSnap.data());
+      // The server confirming something this device wrote: nothing new to show.
+      if(recentSaves.has(stable(remote))){ setSyncStatus('synced'); return; }
+      // A genuine change from another device, but the user is mid-edit: hold it back.
+      if(isEditing() || saveTimer){ deferredRemote = remote; return; }
+
+      state = remote;
       render();
       setSyncStatus('synced');
     }, (err) => {
@@ -394,9 +716,9 @@
     });
   }
 
+  /* ---------- auth ---------- */
   document.getElementById('toggleSignup').addEventListener('click', (e)=>{
     e.preventDefault();
-    const form = document.getElementById('authForm');
     const btn = document.getElementById('authBtn');
     const isSignIn = btn.textContent === 'Sign In';
     if(isSignIn){
@@ -433,66 +755,90 @@
     await signOut(auth);
   });
 
-  let saveTimer = null;
-  function queueSave(){
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveToFirebase, 400);
+  /* ---------- editing ---------- */
+  function changeStatus(item, newStatus){
+    const ws = waitState(item);
+    if((newStatus === 'ordered' || newStatus === 'have') && ws && ws.locked){
+      const label = STATUSES.find(s => s.key === newStatus).label;
+      if(!confirm(`"${item.item || 'This item'}" is still cooling off (${fmtLeft(ws.ms)} left). Mark it ${label} anyway?`)){
+        render();
+        return;
+      }
+    }
+    item.status = newStatus;
+    item.purchased = newStatus === 'have';
+    if(newStatus === 'ordered' || newStatus === 'have') item.waitUntil = '';
+    render();
+    saveToFirebase();
   }
 
   document.addEventListener('input', (e)=>{
-    const field = e.target.dataset.field;
-    if(!field) return;
-    const ticket = e.target.closest('.ticket');
-    if(!ticket) return;
-    const id = ticket.dataset.id;
-    const item = state.items.find(i=>i.id===id);
-    if(!item) return;
-    if(field === 'purchased'){
-      item.purchased = e.target.checked;
-      render();
-    } else {
-      item[field] = e.target.value;
-      // no render() here — rebuilding the DOM on every keystroke is what was causing the focus jump
+    const t = e.target;
+
+    // Half-typed "new item" rows: remember them so a refresh of the list can't wipe them.
+    if(t.dataset.newfield){
+      const row = t.closest('.add-row');
+      if(row){
+        const cat = row.dataset.cat;
+        if(!drafts[cat]) drafts[cat] = {};
+        drafts[cat][t.dataset.newfield] = t.value;
+      }
+      return;
     }
+
+    const field = t.dataset.field;
+    if(!field) return;
+    const ticket = t.closest('.ticket');
+    if(!ticket) return;
+    const item = state.items.find(i => i.id === ticket.dataset.id);
+    if(!item) return;
+
+    if(field === 'status'){ changeStatus(item, t.value); return; }
+    if(field === 'priority'){ item.priority = t.value; render(); queueSave(); return; }
+
+    // Plain text fields: update the data only. Rebuilding the page on every keystroke is what made
+    // the cursor jump, so the page itself is left alone while typing.
+    item[field] = t.value;
+    if(field === 'price'){ renderStats(); updateBudgetsInPlace(); }
     queueSave();
   });
 
   document.addEventListener('click', (e)=>{
-    const action = e.target.dataset.action;
-    if(!action) return;
+    const btn = e.target.closest('[data-action]');
+    if(!btn) return;
+    const action = btn.dataset.action;
+    const ticket = btn.closest('.ticket');
+    const item = ticket ? state.items.find(i => i.id === ticket.dataset.id) : null;
 
     if(action === 'add-item'){
-      const cat = e.target.dataset.cat;
-      const row = e.target.closest('.add-row');
-      const get = (f)=> row.querySelector(`[data-newfield="${f}"]`).value.trim();
-      const name = get('item');
+      const cat = btn.dataset.cat;
+      const row = btn.closest('.add-row');
+      const val = (f) => row.querySelector(`[data-newfield="${f}"]`).value.trim();
+      const name = val('item');
       if(!name) return;
+      const price = val('price');
+      const ms = coolMs(row.querySelector('[data-newfield="cool"]').value, price);
       state.items.push({
-        id: uid(), category: cat, item: name, store: get('store'),
-        notes: get('notes'), price: get('price'), link: get('link'),
-        priority: 'medium', purchased: false, dateAdded: new Date().toISOString().slice(0,10)
+        id: uid(), category: cat, item: name, store: val('store'),
+        notes: val('notes'), price, link: val('link'),
+        priority: 'medium',
+        status: ms > 0 ? 'idea' : 'want', purchased: false,
+        waitUntil: ms > 0 ? new Date(Date.now() + ms).toISOString() : '',
+        decided: false,
+        dateAdded: new Date().toISOString().slice(0,10)
       });
-      row.querySelector('[data-newfield="item"]').value = '';
-      row.querySelector('[data-newfield="store"]').value = '';
-      row.querySelector('[data-newfield="notes"]').value = '';
-      row.querySelector('[data-newfield="price"]').value = '';
-      row.querySelector('[data-newfield="link"]').value = '';
+      delete drafts[cat];
       saveToFirebase();
       render();
     }
 
-    if(action === 'delete-item'){
-      const ticket = e.target.closest('.ticket');
-      const id = ticket.dataset.id;
-      state.items = state.items.filter(i=>i.id!==id);
+    if(action === 'delete-item' && item){
+      state.items = state.items.filter(i => i.id !== item.id);
       saveToFirebase();
       render();
     }
 
-    if(action === 'edit-link'){
-      const ticket = e.target.closest('.ticket');
-      const id = ticket.dataset.id;
-      const item = state.items.find(i=>i.id===id);
+    if(action === 'edit-link' && item){
       const url = prompt('Product / store link:', item.link || '');
       if(url !== null){
         item.link = url.trim();
@@ -501,15 +847,66 @@
       }
     }
 
+    if(action === 'start-wait' && item){
+      const raw = prompt('Cool off for how many days? (e.g. 1, 7, 30)', '7');
+      const days = parseFloat(raw);
+      if(raw !== null && days > 0){
+        item.waitUntil = new Date(Date.now() + days * DAY).toISOString();
+        item.decided = false;
+        saveToFirebase();
+        render();
+      }
+    }
+
+    if(action === 'skip-wait' && item){
+      item.waitUntil = '';
+      saveToFirebase();
+      render();
+    }
+
+    if(action === 'keep-item' && item){
+      item.decided = true;
+      item.waitUntil = '';
+      if(item.status === 'idea') item.status = 'want';
+      saveToFirebase();
+      render();
+    }
+
+    if(action === 'let-go' && item){
+      const p = parsePrice(item.price);
+      const msg = p > 0
+        ? `Let go of "${item.item}"? That counts ${money(p)} as saved.`
+        : `Let go of "${item.item}"? It will be removed from your list.`;
+      if(confirm(msg)){
+        state.saved += p;
+        state.letGoCount += 1;
+        state.items = state.items.filter(i => i.id !== item.id);
+        saveToFirebase();
+        render();
+      }
+    }
+
+    if(action === 'set-budget'){
+      const cat = btn.dataset.cat;
+      const current = getBudget(cat);
+      const raw = prompt(`Budget for "${cat}" (leave empty to remove it):`, current > 0 ? String(current) : '');
+      if(raw !== null){
+        setBudget(cat, parsePrice(raw));
+        saveToFirebase();
+        render();
+      }
+    }
+
     if(action === 'delete-cat'){
-      const cat = e.target.dataset.cat;
-      const count = state.items.filter(i=>i.category===cat).length;
+      const cat = btn.dataset.cat;
+      const count = state.items.filter(i => i.category === cat).length;
       const msg = count > 0
         ? `Remove "${cat}"? This will also delete ${count} item(s) in it.`
         : `Remove "${cat}"?`;
       if(confirm(msg)){
-        state.categories = state.categories.filter(c=>c!==cat);
-        state.items = state.items.filter(i=>i.category!==cat);
+        state.categories = state.categories.filter(c => c !== cat);
+        state.items = state.items.filter(i => i.category !== cat);
+        setBudget(cat, 0);
         saveToFirebase();
         render();
       }
@@ -535,20 +932,39 @@
   document.getElementById('statusChips').addEventListener('click', (e)=>{
     if(!e.target.dataset.status) return;
     statusFilter = e.target.dataset.status;
-    document.querySelectorAll('#statusChips .chip').forEach(c=>c.classList.remove('active'));
+    document.querySelectorAll('#statusChips .chip').forEach(c => c.classList.remove('active'));
+    e.target.classList.add('active');
+    render();
+  });
+
+  document.getElementById('viewChips').addEventListener('click', (e)=>{
+    if(!e.target.dataset.view) return;
+    viewMode = e.target.dataset.view;
+    document.querySelectorAll('#viewChips .chip').forEach(c => c.classList.remove('active'));
     e.target.classList.add('active');
     render();
   });
 
   document.getElementById('clearPurchased').addEventListener('click', ()=>{
-    const n = state.items.filter(i=>i.purchased).length;
-    if(n===0) return;
-    if(confirm(`Delete ${n} purchased item(s)?`)){
-      state.items = state.items.filter(i=>!i.purchased);
+    const n = state.items.filter(i => i.status === 'have').length;
+    if(n === 0) return;
+    if(confirm(`Delete ${n} item(s) marked Have?`)){
+      state.items = state.items.filter(i => i.status !== 'have');
       saveToFirebase();
       render();
     }
   });
+
+  // Apply a change from another device once editing is finished.
+  document.addEventListener('focusout', () => { setTimeout(flushDeferred, 0); });
+
+  // Keeps cooling-off countdowns and store groupings fresh; skipped while a field is being edited.
+  setInterval(() => {
+    if(currentUser && !isEditing() && document.visibilityState === 'visible'){
+      render();
+      flushDeferred();
+    }
+  }, 30000);
 
   onAuthStateChanged(auth, (user) => {
     if(user){
